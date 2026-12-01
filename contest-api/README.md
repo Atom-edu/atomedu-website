@@ -23,7 +23,9 @@ All time windows use `America/Chicago`, including daylight-saving changes. Submi
 
 The November 21, 2026 round has a one-time submission deadline of **20:00 CT**. Its judging phase begins at 20:00; later rounds automatically return to the normal 18:00 deadline.
 
-The November 25, 2026 round also has a one-time submission deadline of **20:30 CT**. Its judging phase begins at 20:30 and lasts until **22:30 CT**, when the next round opens. Subsequent rounds return to the normal 18:00 submission deadline and 21:30 opening.
+The November 25, 2026 round also has a one-time submission deadline of **20:30 CT**. Its judging phase begins at 20:30 and lasts until **22:30 CT**, when the next round opens.
+
+The November 30, 2026 round has a one-time submission deadline of **21:00 CT**. Judging starts then, and the next round opens at the standard **21:30 CT**. Later rounds return to the normal 18:00 submission deadline.
 
 ## API contract
 
@@ -32,9 +34,9 @@ All JSON errors have `{ "error": { "code": "...", "message": "..." } }`. Dates a
 | Method and path under `/api/art-contest` | Request | Response |
 | --- | --- | --- |
 | `GET /state` | None | `{ phase, contestDate, deadlineUtc, nextOpenUtc, latestWinner, latestRunnerUp, archive }`. Featured entries are objects or `null`; `archive` is a newest-first array of winner objects, each with a `runnerUp` object or `null`. |
-| `POST /submissions` | `multipart/form-data`: exactly one each of `name`, `image`, `termsAccepted="true"`, `displayConsent="true"` | `201 { id, contestDate, submittedAt }`. Both required checkboxes must be checked. |
+| `POST /submissions` | `multipart/form-data`: exactly one each of `image`, `termsAccepted="true"`, `displayConsent="true"` | `201 { id, submissionNumber, contestDate, submittedAt }`. The server assigns a number for the contest date. Both required checkboxes must be checked. |
 | `POST /judging/login` | JSON `{ "password": "..." }` | `{ token, expiresAt }`; token expires after 8 hours. |
-| `GET /judging/submissions` | `Authorization: Bearer <token>` | `{ submissions: [{ id, date, name, imageUrl, submittedAt, scores }], winnerId, winnerName, runnerUpId, runnerUpName }` for the current contest date. `scores` is `null` until scored, then contains `beauty`, `creativity`, `complexity`, and `total`. |
+| `GET /judging/submissions` | `Authorization: Bearer <token>` | `{ submissions: [{ id, date, name, submissionNumber, imageUrl, submittedAt, scores }], winnerId, winnerName, runnerUpId, runnerUpName }` for the current contest date. `name` is the entry number as a string for older clients. `scores` is `null` until scored, then contains `beauty`, `creativity`, `complexity`, and `total`. |
 | `GET /judging/images/:id` | Same bearer header | Private image bytes, with the stored MIME type. This route also serves a selected winner to an authenticated judge. |
 | `DELETE /judging/submissions/:id` | Same bearer header | `{ deleted: true }`. |
 | `PUT /judging/submissions/:id/scores` | Same bearer header; JSON `{ "beauty": 0, "creativity": 0, "complexity": 0 }` with each value an integer from 0 to 10 | `{ id, date, scores: { beauty, creativity, complexity, total } }` during the active judging window (until 22:30 CT on November 25). |

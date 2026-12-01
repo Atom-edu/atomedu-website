@@ -8,6 +8,7 @@ const TERMS_VERSION = '2026-11-15-2';
 const TEMPORARY_DEADLINES = new Map([
   ['2026-11-21', 20 * 60],
   ['2026-11-25', 20 * 60 + 30],
+  ['2026-11-30', 21 * 60],
 ]);
 const encoder = new TextEncoder();
 const chicagoClock = new Intl.DateTimeFormat('en-CA', {
@@ -238,7 +239,8 @@ function publicRunnerUp(row, origin) {
 }
 
 function publicSubmission(row, origin) {
-  return { id: row.id, date: row.contest_date, name: row.name,
+  return { id: row.id, date: row.contest_date, name: String(row.submission_number),
+    submissionNumber: row.submission_number,
     imageUrl: `${origin}${BASE}/judging/images/${row.id}`, submittedAt: row.created_at,
     scores: row.beauty_score === null ? null : {
       beauty: row.beauty_score, creativity: row.creativity_score, complexity: row.complexity_score,
@@ -278,15 +280,11 @@ async function submit(request, env, now, currentTime) {
   } catch {
     throw new ApiError(400, 'invalid_multipart', 'Invalid multipart form data');
   }
-  if ([...form.keys()].some(key => !['name', 'image', 'termsAccepted', 'displayConsent'].includes(key))
-    || ['name', 'image', 'termsAccepted', 'displayConsent'].some(key => form.getAll(key).length !== 1)) {
+  if ([...form.keys()].some(key => !['image', 'termsAccepted', 'displayConsent'].includes(key))
+    || ['image', 'termsAccepted', 'displayConsent'].some(key => form.getAll(key).length !== 1)) {
     throw new ApiError(400, 'invalid_fields', 'Expected one of each required field');
   }
-  const name = form.get('name');
   const file = form.get('image');
-  if (typeof name !== 'string' || !name.trim() || name.trim().length > 60 || /[\u0000-\u001f\u007f]/.test(name)) {
-    throw new ApiError(400, 'invalid_name', 'Name must be 1 to 60 characters');
-  }
   if (form.get('termsAccepted') !== 'true' || form.get('displayConsent') !== 'true') {
     throw new ApiError(400, 'consent_required', 'Rules, age 13+, and public winner display consent are required');
   }
@@ -309,10 +307,13 @@ async function submit(request, env, now, currentTime) {
       throw new ApiError(409, 'submissions_closed', 'Submissions are closed');
     }
     const result = await env.DB.prepare(`INSERT INTO submissions
-      (id, contest_date, name, image_key, image_type, created_at, terms_version, terms_accepted_at, display_consent)
-      SELECT ?, ?, ?, ?, ?, ?, ?, ?, 1 WHERE ? < ?`)
-      .bind(id, schedule.contestDate, name.trim(), key, type, checkedAt.toISOString(), TERMS_VERSION,
-        checkedAt.toISOString(), Math.floor(checkedAt.getTime() / 1000),
+      (id, contest_date, name, submission_number, image_key, image_type, created_at, terms_version, terms_accepted_at, display_consent)
+      SELECT ?, ?, CAST(next_number AS TEXT), next_number, ?, ?, ?, ?, ?, 1
+      FROM (SELECT COALESCE(MAX(submission_number), 0) + 1 AS next_number
+        FROM submissions WHERE contest_date = ?) WHERE ? < ?`)
+      .bind(id, schedule.contestDate, key, type, checkedAt.toISOString(), TERMS_VERSION,
+        checkedAt.toISOString(), schedule.contestDate,
+        Math.floor(checkedAt.getTime() / 1000),
         Math.floor(Date.parse(schedule.deadlineUtc) / 1000)).run();
     if (result.meta.changes !== 1) throw new ApiError(409, 'submissions_closed', 'Submissions are closed');
   } catch (error) {
@@ -331,7 +332,8 @@ async function submit(request, env, now, currentTime) {
     }
     throw error;
   }
-  return { id, contestDate: schedule.contestDate, submittedAt: currentTime().toISOString() };
+  const row = await env.DB.prepare('SELECT submission_number FROM submissions WHERE id = ?').bind(id).first();
+  return { id, submissionNumber: row.submission_number, contestDate: schedule.contestDate, submittedAt: currentTime().toISOString() };
 }
 
 async function imageResponse(env, key, type) {
@@ -510,9 +512,9 @@ export async function handleRequest(request, env, now = new Date(), currentTime 
     if (request.method === 'GET' && subpath === '/judging/submissions') {
       await requireAdmin(request, env, now);
       const contestDate = contestSchedule(now).contestDate;
-      const { results } = await env.DB.prepare(`SELECT id, contest_date, name, created_at,
+      const { results } = await env.DB.prepare(`SELECT id, contest_date, name, submission_number, created_at,
         beauty_score, creativity_score, complexity_score FROM submissions
-        WHERE contest_date = ? ORDER BY created_at ASC`).bind(contestDate).all();
+        WHERE contest_date = ? ORDER BY submission_number ASC`).bind(contestDate).all();
       const winner = await env.DB.prepare(`SELECT submission_id, name, runner_up_submission_id, runner_up_name
         FROM winners WHERE contest_date = ?`).bind(contestDate).first();
       return response({ submissions: results.map(row => publicSubmission(row, origin)),

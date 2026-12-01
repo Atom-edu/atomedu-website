@@ -318,20 +318,17 @@
     const deadline = dateFromUtc(state.deadlineUtc);
     if (deadline && deadline.getTime() <= Date.now()) { loadState(true); return; }
     if (!form.reportValidity()) return;
-    const name = $('artist-name').value.trim();
     const files = Array.from(fileInput.files || []);
-    if (!name || !files.length || files.length > MAX_IMAGES
+    if (!files.length || files.length > MAX_IMAGES
       || files.some(file => !MIME_TYPES.has(file.type) || !file.size || file.size > MAX_IMAGE_BYTES)
       || previewUrls.length !== files.length) {
-      setMessage($('form-message'), `Add a display name and 1 to ${MAX_IMAGES} supported images before reviewing.`);
+      setMessage($('form-message'), `Add 1 to ${MAX_IMAGES} supported images before reviewing.`);
       return;
     }
     if (!$('terms-accepted').checked || !$('display-consent').checked) {
       setMessage($('form-message'), 'Please agree to the rules and display consent before reviewing.');
       return;
     }
-    $('review-name').setAttribute('data-i18n-ignore', '');
-    $('review-name').textContent = name;
     $('review-filename').textContent = `${files.length} ${files.length === 1 ? 'entry' : 'entries'} ready`;
     $('review-images').replaceChildren();
     files.forEach((file, index) => {
@@ -349,15 +346,14 @@
   $('edit-entry').addEventListener('click', () => {
     review.hidden = true;
     form.hidden = false;
-    $('artist-name').focus();
+    fileInput.focus();
   });
 
   $('confirm-submit').addEventListener('click', async () => {
     if (submitting) return;
     if (!state || state.phase !== 'open') { setMessage($('review-message'), 'Entries are not open right now.'); return; }
     const files = Array.from(fileInput.files || []);
-    const name = $('artist-name').value.trim();
-    if (!name || !files.length || files.length > MAX_IMAGES
+    if (!files.length || files.length > MAX_IMAGES
       || files.some(file => !MIME_TYPES.has(file.type) || !file.size || file.size > MAX_IMAGE_BYTES)
       || !$('terms-accepted').checked || !$('display-consent').checked) {
       setMessage($('review-message'), 'Your entry changed. Please edit it and review again.');
@@ -376,7 +372,6 @@
           const index = nextIndex;
           nextIndex += 1;
           const body = new FormData();
-          body.append('name', name);
           body.append('image', files[index]);
           body.append('termsAccepted', 'true');
           body.append('displayConsent', 'true');
@@ -385,7 +380,7 @@
             if (typeof result?.id !== 'string' || typeof result?.contestDate !== 'string') {
               throw new Error('The contest server did not confirm this entry.');
             }
-            results[index] = { ok: true };
+            results[index] = { ok: true, number: result.submissionNumber };
           } catch (error) {
             results[index] = { ok: false, file: files[index].name,
               message: error instanceof Error ? error.message : 'Submission failed' };
@@ -406,7 +401,8 @@
         const more = failures.length > 3 ? ` and ${failures.length - 3} more` : '';
         setMessage($('form-message'), `${submittedCount} of ${results.length} images were submitted. ${failures.length} failed (${failedNames}${more}). Select the failed images and try those again.`);
       } else {
-        setMessage($('form-message'), `${submittedCount} ${submittedCount === 1 ? 'artwork was' : 'artworks were'} submitted. Thank you for sharing!`, 'success');
+        const numbers = results.filter(result => result?.ok && Number.isInteger(result.number)).map(result => `#${result.number}`);
+        setMessage($('form-message'), `${submittedCount} ${submittedCount === 1 ? 'artwork was' : 'artworks were'} submitted. ${numbers.length ? `Entry ${numbers.join(', ')}. ` : ''}Thank you for sharing!`, 'success');
       }
       await loadState(true);
       $('form-message').scrollIntoView({ behavior: 'smooth', block: 'center' });

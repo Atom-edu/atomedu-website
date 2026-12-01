@@ -15,6 +15,7 @@ function makeEnv() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync(new URL('../contest-api/migrations/0001_initial.sql', import.meta.url), 'utf8'));
   sqlite.exec(readFileSync(new URL('../contest-api/migrations/0002_runner_up.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('../contest-api/migrations/0003_submission_numbers.sql', import.meta.url), 'utf8'));
   const DB = {
     prepare(sql) {
       const statement = {
@@ -62,7 +63,6 @@ function request(path, { method = 'GET', body, token, origin = ORIGIN, ip = '203
 
 function form(image = new File([GIF], 'art.gif', { type: 'image/gif' })) {
   const data = new FormData();
-  data.set('name', 'A painter');
   data.set('image', image);
   data.set('termsAccepted', 'true');
   data.set('displayConsent', 'true');
@@ -85,7 +85,7 @@ async function score(env, token, id, beauty, creativity, complexity, now = JUDGI
   }, now);
 }
 
-test('runner-up migration preserves existing submissions and historical winners', () => {
+test('contest migrations preserve existing submissions and assign their entry numbers', () => {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync(new URL('../contest-api/migrations/0001_initial.sql', import.meta.url), 'utf8'));
   const entrantId = crypto.randomUUID();
@@ -101,9 +101,10 @@ test('runner-up migration preserves existing submissions and historical winners'
     .run('2026-07-09', winnerId, 'Existing winner', 'entries/2026-07-09/winner',
       'image/gif', JUDGING.toISOString(), '2026-11-14', OPEN.toISOString());
   sqlite.exec(readFileSync(new URL('../contest-api/migrations/0002_runner_up.sql', import.meta.url), 'utf8'));
-  assert.deepEqual({ ...sqlite.prepare(`SELECT name, image_key, beauty_score, creativity_score, complexity_score
+  sqlite.exec(readFileSync(new URL('../contest-api/migrations/0003_submission_numbers.sql', import.meta.url), 'utf8'));
+  assert.deepEqual({ ...sqlite.prepare(`SELECT name, image_key, submission_number, beauty_score, creativity_score, complexity_score
     FROM submissions WHERE id = ?`).get(entrantId) }, {
-    name: 'Existing entrant', image_key: 'entries/2026-07-10/existing',
+    name: 'Existing entrant', image_key: 'entries/2026-07-10/existing', submission_number: 1,
     beauty_score: null, creativity_score: null, complexity_score: null,
   });
   assert.deepEqual({ ...sqlite.prepare(`SELECT name, image_key, runner_up_submission_id
@@ -155,6 +156,19 @@ test('November 25 artwork entries stay open until 8:30 PM Central only', () => {
   assert.equal(contestSchedule(new Date('2026-11-26T04:29:00Z')).phase, 'judging');
   assert.equal(contestSchedule(new Date('2026-11-26T04:30:00Z')).contestDate, '2026-11-26');
   assert.equal(contestSchedule(new Date('2026-11-26T04:30:00Z')).deadlineUtc, '2026-11-27T00:00:00.000Z');
+});
+
+test('November 30 artwork entries stay open until 9 PM Central only', () => {
+  assert.deepEqual(contestSchedule(new Date('2026-12-01T02:59:00Z')), {
+    phase: 'open', contestDate: '2026-11-30',
+    deadlineUtc: '2026-12-01T03:00:00.000Z', nextOpenUtc: '2026-12-01T03:30:00.000Z',
+  });
+  assert.equal(contestSchedule(new Date('2026-12-01T03:00:00Z')).phase, 'judging');
+  assert.equal(contestSchedule(new Date('2026-12-01T03:29:00Z')).phase, 'judging');
+  assert.deepEqual(contestSchedule(new Date('2026-12-01T03:30:00Z')), {
+    phase: 'open', contestDate: '2026-12-01',
+    deadlineUtc: '2026-12-02T00:00:00.000Z', nextOpenUtc: '2026-12-02T03:30:00.000Z',
+  });
 });
 
 test('login uses signed expiring bearer tokens, explicit CORS, and rate limits', async () => {
@@ -240,6 +254,8 @@ test('judge selects scored winner and runner-up atomically; archive and both ima
   const { env, sqlite, objects } = makeEnv();
   const first = await (await call(env, '/submissions', { method: 'POST', body: form() })).json();
   const second = await (await call(env, '/submissions', { method: 'POST', body: form() })).json();
+  assert.equal(first.submissionNumber, 1);
+  assert.equal(second.submissionNumber, 2);
   const token = await login(env, DELAY);
   const before = await (await call(env, '/state', {}, DELAY)).json();
   assert.equal(before.phase, 'results_pending');
@@ -266,8 +282,8 @@ test('judge selects scored winner and runner-up atomically; archive and both ima
   assert.equal(sqlite.prepare('SELECT display_consent FROM winners').get().display_consent, 1);
   assert.equal(sqlite.prepare('SELECT terms_version FROM winners').get().terms_version, '2026-11-15-2');
   const judged = await (await call(env, '/judging/submissions', { token }, DELAY)).json();
-  assert.deepEqual(judged, { submissions: [], winnerId: first.id, winnerName: 'A painter',
-    runnerUpId: second.id, runnerUpName: 'A painter' });
+  assert.deepEqual(judged, { submissions: [], winnerId: first.id, winnerName: '1',
+    runnerUpId: second.id, runnerUpName: '2' });
   assert.equal(objects.size, 2);
   const publicImage = await call(env, `/images/${first.id}`, {}, DELAY);
   assert.equal(publicImage.status, 200);

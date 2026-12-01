@@ -11,21 +11,22 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Enter the atomEDU daily art contest, see the latest winner, and explore the winner archive." />
+  <meta name="description" content="Join atomEDU's Annual Art Competition live on Friday, December 4, 2026, from 4:30 to 7:00 PM CST. Create graph art in Proof Lab as we judge the work live." />
   <title>Daily Art Contest | atomEDU</title>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://atom-edu.org/art-contest" />
-  <meta property="og:type" content="website" /><meta property="og:site_name" content="atomEDU" /><meta property="og:title" content="Daily Graph Art Contest | atomEDU" /><meta property="og:description" content="Create mathematical art, enter atomEDU's daily contest, and explore the winner archive." /><meta property="og:url" content="https://atom-edu.org/art-contest" /><meta property="og:image" content="https://atom-edu.org/images/atomedu-social.png" /><meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content="atomEDU" /><meta property="og:title" content="Annual Art Competition | atomEDU" /><meta property="og:description" content="Friday, December 4, 2026, 4:30–7:00 PM CST. Create graph art live in Proof Lab and watch the judging as it happens." /><meta property="og:url" content="https://atom-edu.org/art-contest" /><meta property="og:image" content="https://atom-edu.org/images/annual-art-competition.png" /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","@id":"https://atom-edu.org/art-contest#annual-2026","name":"atomEDU Annual Art Competition","description":"Artists create graph art in atomEDU Proof Lab during a live stream while atomEDU judges the work as it is made.","startDate":"2026-12-04T16:30:00-06:00","endDate":"2026-12-04T19:00:00-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://atom-edu.org/live"},"organizer":{"@type":"Organization","name":"atomEDU","url":"https://atom-edu.org"}}</script>
   <link rel="icon" href="images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;0,9..144,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="art-contest.css?v=contest-5" />
+  <link rel="stylesheet" href="styles.css?v=annual-art-2026" />
+  <link rel="stylesheet" href="art-contest.css?v=annual-art-2026" />
   <script src="contest-config.js?v=2026-11-15"></script>
-  <script src="art-contest.js?v=contest-5" defer></script>
+  <script src="art-contest.js?v=annual-art-2026" defer></script>
   <script src="site.js" defer></script>
-  <script src="site-i18n.js?v=founders-3" defer></script>
+  <script src="site-i18n.js?v=annual-art-2026" defer></script>
 </head>
 <body class="contest-page">
   <header class="site-header">
@@ -41,6 +42,19 @@
 
   <main>
     <h1 class="visually-hidden">atomEDU daily graph art contest</h1>
+    <section class="annual-announcement contest-shell" aria-labelledby="annual-title">
+      <div class="annual-topline"><span>LIVE EVENT / 2026</span><span>FRIDAY, DECEMBER 4</span></div>
+      <div class="annual-layout">
+        <div>
+          <h2 class="heading-display" id="annual-title">ANNUAL ART COMPETITION</h2>
+          <p class="annual-time"><time datetime="2026-12-04">Friday, December 4, 2026</time><span>4:30–7:00 PM CST</span></p>
+        </div>
+        <div class="annual-details">
+          <p>Artists create graph art live in atomEDU Proof Lab. We’ll judge each piece as it takes shape on the stream.</p>
+          <div class="annual-actions"><a class="btn btn-accent" href="/live">Watch the live stream</a><a class="annual-link" href="/proof-lab">Open Proof Lab <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
       <section class="winner-section contest-shell" aria-labelledby="winner-title">
         <div class="section-heading"><div><p class="section-index">01 / THE SPOTLIGHT</p><h2 class="heading-display" id="winner-title">Latest daily winner</h2></div><span class="section-aside">A little applause goes a long way.</span></div>
         <div class="winner-card" id="winner-card"><div class="winner-visual"><div class="winner-placeholder" id="winner-placeholder" aria-hidden="true"><span>✳</span><small>YOUR ART COULD BE HERE</small></div><img id="winner-image" alt="" hidden /></div><div class="winner-copy"><h3 class="heading-display" id="winner-name">Waiting for the first spotlight</h3><p id="winner-date">The latest selected winner will appear here when the contest server has one.</p><span class="winner-seal" aria-hidden="true">✳ &nbsp; DAILY PICK</span></div></div>
@@ -71,10 +85,7 @@
             <div class="schedule-panel"><div><small>CONTEST SCHEDULE</small><strong id="schedule-primary">Checking the schedule…</strong><span id="schedule-secondary">Times shown in Central time and your local time.</span></div><span class="schedule-icon" aria-hidden="true">◷</span></div>
             <form id="entry-form" novalidate>
               <fieldset id="entry-fields" disabled>
-                <label class="field-label" for="artist-name">Your display name <span>Required</span></label>
-                <input id="artist-name" name="name" type="text" maxlength="60" autocomplete="nickname" placeholder="The name you want shown with your art" required />
-                <p class="field-hint">Use a display name. Please don’t include contact information.</p>
-
+                <p class="field-hint">Each artwork receives a numbered entry ID when it is submitted. No display name is needed.</p>
                 <label class="field-label" for="art-image">Your artwork <span>1 to 15 images</span></label>
                 <label class="upload-zone" for="art-image" id="upload-zone"><span class="upload-symbol" aria-hidden="true">↑</span><strong>Upload your atomEDU graph art</strong><span>Select up to 15 JPG, PNG, WebP, or GIF files. Each image may be up to 8 MiB.</span><small id="upload-name">Choose one or more images</small></label>
                 <input class="visually-hidden" id="art-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple required />
@@ -82,13 +93,13 @@
 
                 <div class="consent-group">
                   <label class="consent"><input id="terms-accepted" type="checkbox" required /><span>I am at least 13, have permission from a parent or guardian if I am under 18, and accept the <a href="#rules">contest rules and terms</a>.</span></label>
-                  <label class="consent"><input id="display-consent" type="checkbox" required /><span>I give atomEDU permission to publish my image and display name on this site and in the art archive if my entry is chosen as winner or runner-up.</span></label>
+                  <label class="consent"><input id="display-consent" type="checkbox" required /><span>I give atomEDU permission to publish my image and entry number on this site and in the art archive if my entry is chosen as winner or runner-up.</span></label>
                 </div>
                 <p class="form-message" id="form-message" role="alert" hidden></p>
                 <button class="btn btn-accent review-button" type="submit">Review my entry <span aria-hidden="true">→</span></button>
               </fieldset>
             </form>
-            <div class="review-panel" id="review-panel" hidden><p class="review-eyebrow">ONE LAST LOOK</p><h3 class="heading-display">Ready to share?</h3><div class="review-art"><div class="review-images" id="review-images"></div><div><strong id="review-name"></strong><span id="review-filename"></span></div></div><p>Your entries are only sent when you choose <strong>Confirm and submit</strong>. Each image becomes its own entry. Only original art made in atomEDU’s graph is eligible. An image and your display name may be published if that entry is selected as winner or runner-up.</p><div class="review-actions"><button class="btn btn-accent" id="confirm-submit" type="button">Confirm and submit</button><button class="btn btn-ghost" id="edit-entry" type="button">Edit entry</button></div><p class="form-message" id="review-message" role="alert" aria-live="polite" hidden></p></div>
+            <div class="review-panel" id="review-panel" hidden><p class="review-eyebrow">ONE LAST LOOK</p><h3 class="heading-display">Ready to share?</h3><div class="review-art"><div class="review-images" id="review-images"></div><div><strong id="review-name">Entry numbers assigned on submission</strong><span id="review-filename"></span></div></div><p>Your entries are only sent when you choose <strong>Confirm and submit</strong>. Each image becomes its own numbered entry. Only original art made in atomEDU’s graph is eligible. An image and its entry number may be published if selected as winner or runner-up.</p><div class="review-actions"><button class="btn btn-accent" id="confirm-submit" type="button">Confirm and submit</button><button class="btn btn-ghost" id="edit-entry" type="button">Edit entry</button></div><p class="form-message" id="review-message" role="alert" aria-live="polite" hidden></p></div>
           </div>
           <aside class="entry-aside"><p class="section-index">MAKE IT IN PROOF LAB</p><h3 class="heading-display">Graph it. Save it. Upload it.</h3><p>Only artwork created in atomEDU’s Graph view is eligible. A Desmos graph or image made in another app will be disqualified.</p><div class="proof-flow" role="img" aria-label="Illustration of the Proof Lab Graph view: click its PNG save control, then upload that saved image here"><div class="proof-mini"><div class="proof-mini-top"><span>Proof Lab / Graph</span><span class="proof-mini-dots">•••</span></div><div class="proof-mini-grid"><svg viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 Q24 72 42 55 T85 63 T130 35 T180 20" fill="none" stroke="#bf5a2e" stroke-width="4" stroke-linecap="round"/></svg></div><div class="proof-mini-toolbar"><span>Graph view</span><span class="proof-png-control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg> PNG</span></div></div><div class="proof-flow-arrow"><span>Save PNG</span><b aria-hidden="true">→</b></div><div class="proof-upload"><span aria-hidden="true">↑</span><strong>Upload</strong></div></div><div class="aside-facts"><div><span>01</span><p><a href="/proof-lab">Open Proof Lab</a> and choose Graph.</p></div><div><span>02</span><p>Create your graph art, then use the PNG save control.</p></div><div><span>03</span><p>Upload that saved file here and confirm your entry.</p></div></div></aside>
         </div>
@@ -107,10 +118,10 @@
         <div class="rules-grid">
           <div><span class="rule-number">01</span><h3>Use atomEDU’s graph</h3><p>Only original artwork you create in atomEDU Proof Lab’s Graph view is eligible. Use its PNG save control and upload your saved image. Desmos graphs, art from other software, and work you did not create are disqualified, even if submitted in an accepted image format.</p></div>
           <div><span class="rule-number">02</span><h3>Enter as often as you like</h3><p>You may make unlimited submissions each day while entries are open. You can select up to 15 images in one submission action, and each image becomes a separate entry. Every entry must meet all contest rules.</p></div>
-          <div><span class="rule-number">03</span><h3>Protect people’s privacy</h3><p>Do not include photos, faces, or other personal imagery. Do not put contact details, identifying information, or private information in the artwork or your display name.</p></div>
+          <div><span class="rule-number">03</span><h3>Protect people’s privacy</h3><p>Do not include photos, faces, contact details, identifying information, or private information in the artwork.</p></div>
           <div><span class="rule-number">04</span><h3>Keep it appropriate</h3><p>No inappropriate or NSFW content, including hateful, violent, sexually explicit, illegal, or harassing material. Such entries may be removed and may lead to a temporary or permanent ban from this and future contest rounds.</p></div>
           <div><span class="rule-number">05</span><h3>Age and permission</h3><p>You must be at least 13 to enter. If you are under 18, you must have permission from a parent or guardian. We do not ask for your birth date. The first checkbox confirms these requirements and your agreement to the rules.</p></div>
-          <div><span class="rule-number">06</span><h3>Ownership and display</h3><p>You keep ownership of your work. You allow atomEDU’s owners to review your entry. Your separate display consent lets us publish your image and display name on this site and in the archive if selected as winner or runner-up.</p></div>
+          <div><span class="rule-number">06</span><h3>Ownership and display</h3><p>You keep ownership of your work. You allow atomEDU’s owners to review your entry. Your separate display consent lets us publish your image and entry number on this site and in the archive if selected as winner or runner-up.</p></div>
           <div><span class="rule-number">07</span><h3>Judges and decisions</h3><p>atomEDU’s owners judge eligible entries. We add the Beauty, Creativity, and Complexity scores for each entry. The top scorer wins; the second-highest scorer is runner-up when there is a second entry. If any totals tie, the judges must review and resolve the scores before results can be published. The owners confirm the final results. Their decisions are final, with no appeals. Entering does not guarantee a feature or prize. We archive the featured entries and remove the other submissions for that day only after confirmation.</p></div>
         </div>
       </section>

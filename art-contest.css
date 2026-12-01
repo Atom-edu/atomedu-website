@@ -8,6 +8,18 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 [hidden] { display: none !important; }
 
+.annual-announcement { padding-top: calc(var(--header-h) + 2.3rem); }
+.annual-topline { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-top: 1px solid #d8d2c8; border-bottom: 1px solid #d8d2c8; color: #a2461f; font-size: .72rem; font-weight: 700; letter-spacing: .17em; }
+.annual-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); align-items: end; gap: clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 4vw, 3.5rem) 0 0; }
+.annual-layout h2 { max-width: 12ch; margin: 0; color: #1f2a36; font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: 1.02; }
+.annual-time { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 1.7rem 0 0; color: #a2461f; font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 700; }
+.annual-details { padding-left: clamp(1.25rem, 3vw, 2.5rem); border-left: 1px solid #d8d2c8; }
+.annual-details p { max-width: 24rem; margin: 0; color: #3a4654; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.55; }
+.annual-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.6rem; }
+.annual-link { color: #1f2a36; font-size: .9rem; font-weight: 700; border-bottom: 1px solid #a2461f; padding: .45rem 0; }
+.annual-link:hover { color: #a2461f; }
+.annual-announcement + .winner-section { padding-top: clamp(4rem, 7vw, 6rem); }
+
 .contest-hero { margin-top: 4rem; min-height: 560px; overflow: hidden; color: #f8f5f2; background: radial-gradient(circle at 83% 35%, #323a51 0, transparent 35%), #18202d; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 560px; gap: 4rem; }
 .hero-copy { padding: 5rem 0; position: relative; z-index: 1; }
@@ -179,6 +191,8 @@
 .archive-item span { color: var(--muted); font-size: .78rem; }
 .archive-item .archive-rank { color: var(--accent-deep); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 850px) {
+  .annual-layout { grid-template-columns: 1fr; gap: 1.75rem; }
+  .annual-details { max-width: 38rem; }
   .hero-grid { gap: 1rem; }
   .hero-art { min-height: 400px; }
   .entry-layout { grid-template-columns: 1fr; }
@@ -186,6 +200,9 @@
 }
 @media (max-width: 650px) {
   .contest-shell { width: min(100% - 2rem, 75rem); }
+  .annual-topline { font-size: .62rem; letter-spacing: .11em; }
+  .annual-layout h2 { font-size: clamp(2.5rem, 11vw, 4rem); }
+  .annual-details { padding-left: 1rem; }
   .hero-grid { display: block; min-height: 0; }
   .hero-copy { padding: 4rem 0 1.5rem; }
   .hero-copy h2 { font-size: clamp(3.1rem, 12vw, 5rem); }

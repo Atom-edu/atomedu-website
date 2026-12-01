@@ -114,6 +114,7 @@ img, svg { max-width: 100%; display: block; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
 .slide.is-active { opacity: 1; pointer-events: auto; }
 .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.slide-bg-annual { background-color: #18202d; background-size: auto 112%; background-repeat: no-repeat; background-position: 88% center; }
 .slide-scrim {
   position: absolute; inset: 0;
   background:
@@ -387,6 +388,9 @@ h3.sub-title { font-size: 1.25rem; margin: 0; font-weight: 600; }
 }
 @media (max-width: 520px) {
   .board { height: clamp(480px, 100vw, 520px); }
+  .slide-bg-annual { opacity: .45; background-size: auto 85%; background-position: 170px bottom; }
+  .slide-annual .slide-scrim { background: rgba(10,14,20,0.82); }
+  .board-edge { display: none; }
   .footer-cols { grid-template-columns: 1fr; }
   .footer-bottom { justify-content: center; text-align: center; }
   .slide-content { padding: 0 1.2rem 42px; }
