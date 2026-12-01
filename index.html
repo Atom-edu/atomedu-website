@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;0,9..144,500&family=Roboto:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=annual-art-2026" />
+  <link rel="stylesheet" href="styles.css?v=annual-winners-2026" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -139,13 +139,17 @@
   <main>
   <!-- Hero board -->
   <section class="board" aria-label="Featured">
-    <article class="slide slide-annual is-active" data-credit="Graph art made with atomEDU Proof Lab.">
-      <div class="slide-bg slide-bg-annual" style="background-image:url('images/annual-art-competition.png')"></div>
+    <article class="slide slide-annual is-active" data-credit="Artwork by atomEDU art contest winners.">
+      <div class="winner-wall" style="--winner-count:3" aria-hidden="true">
+        <img src="https://atom-contest-api.archimedes-api1.workers.dev/api/art-contest/images/b0c22c57-c25f-42a1-978a-aff84250b144" alt="" fetchpriority="high" decoding="async" />
+        <img src="https://atom-contest-api.archimedes-api1.workers.dev/api/art-contest/images/5bc6e297-4f5c-496f-a0e3-498da48fa6f7" alt="" fetchpriority="high" decoding="async" />
+        <img src="https://atom-contest-api.archimedes-api1.workers.dev/api/art-contest/images/23a1b6b6-c1f1-4f70-9b9f-80642d7bc830" alt="" fetchpriority="high" decoding="async" />
+      </div>
       <div class="slide-scrim"></div>
       <div class="slide-content"><div class="inner">
         <p class="slide-label">LIVE EVENT · FRIDAY, DECEMBER 4</p>
         <h1 class="slide-title heading-display">ANNUAL ART COMPETITION</h1>
-        <p class="slide-sub">Friday, December 4, 2026 · 4:30–7:00 PM CST. Artists create graph art live in Proof Lab while we judge each piece as it takes shape.</p>
+        <p class="slide-sub">The canvas goes live Friday, December 4, 2026, 4:30–7:00 PM CST. Create in Proof Lab. Watch the art unfold and the judging happen in real time.</p>
         <div class="slide-actions">
           <a class="btn btn-accent" href="/art-contest">Competition details</a>
           <a class="btn btn-light" href="/live">Watch the live stream</a>
@@ -190,13 +194,14 @@
     </div>
 
     <div class="board-foot">
-      <span class="board-credit">Graph art made with atomEDU Proof Lab.</span>
+      <span class="board-credit">Artwork by atomEDU art contest winners.</span>
       <button class="board-info" aria-label="Image credits">i</button>
     </div>
 
     <div class="board-attrib" hidden>
       <h3>Image credits</h3>
-      <p>The first slide is graph art made with atomEDU Proof Lab. The second is NASA's Webb image of the Cosmic Cliffs. The third is Cape Mallow by AJ Higgs, CC BY 4.0, via Wikimedia Commons. Both photographs were accessed November 11 2026 by Awasthi.</p>
+      <p>The first slide shows winning entries from the atomEDU graph art contest. The second is NASA's Webb image of the Cosmic Cliffs. The third is Cape Mallow by AJ Higgs, CC BY 4.0, via Wikimedia Commons. Both photographs were accessed November 11 2026 by Awasthi.</p>
+      <p><a href="/art-contest#archive">See the winning art</a></p>
       <p><a href="/legal#attributions">Full attributions</a></p>
     </div>
   </section>
@@ -409,8 +414,9 @@
     </div>
   </footer>
 
-  <script src="site-i18n.js?v=annual-art-2026"></script>
-  <script src="site.js?v=proof-lab-4"></script>
+  <script src="site-i18n.js?v=annual-winners-2026"></script>
+  <script src="contest-config.js?v=2026-11-15"></script>
+  <script src="site.js?v=annual-winners-2026"></script>
   <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>

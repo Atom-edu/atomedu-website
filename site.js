@@ -57,6 +57,50 @@
   function stop() { if (timer) window.clearInterval(timer); timer = null; }
   function go(n) { show(n); start(); }
 
+  function refreshWinnerWall() {
+    var wall = board.querySelector('.winner-wall');
+    if (!wall || typeof window.ATOM_CONTEST_API_BASE !== 'string') return;
+    var api;
+    try {
+      api = new URL(window.ATOM_CONTEST_API_BASE);
+      if (api.protocol !== 'https:' || api.pathname.replace(/\/$/, '') !== '/api/art-contest') return;
+    } catch (_) { return; }
+
+    fetch(api.href.replace(/\/$/, '') + '/state', { cache: 'no-store', credentials: 'omit' })
+      .then(function (response) { if (!response.ok) throw new Error('Contest archive unavailable'); return response.json(); })
+      .then(function (data) {
+        if (!Array.isArray(data.archive)) return;
+        // Archive entries are winners; runnerUp is deliberately excluded.
+        var urls = data.archive.map(function (entry) {
+          if (!entry || typeof entry.imageUrl !== 'string') return null;
+          try {
+            var url = new URL(entry.imageUrl);
+            return url.origin === api.origin && !url.search && !url.hash
+              && /^\/api\/art-contest\/images\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url.pathname)
+              ? url.href : null;
+          } catch (_) { return null; }
+        }).filter(Boolean);
+        if (!urls.length) return;
+        if (urls.length === wall.children.length && urls.every(function (url, index) {
+          return wall.children[index].src === url;
+        })) return;
+        return Promise.all(urls.map(function (url) {
+          return new Promise(function (resolve) {
+            var image = new Image();
+            image.alt = '';
+            image.decoding = 'async';
+            image.onload = function () { resolve(image); };
+            image.onerror = function () { resolve(null); };
+            image.src = url;
+          });
+        })).then(function (images) {
+          if (images.some(function (image) { return !image; })) return;
+          wall.style.setProperty('--winner-count', String(images.length));
+          wall.replaceChildren.apply(wall, images);
+        });
+      }).catch(function () { /* Keep the three published winners already in the slide. */ });
+  }
+
   var rightBtn = board.querySelector('.board-edge.right .arrow');
   var leftBtn = board.querySelector('.board-edge.left .arrow');
   if (rightBtn) rightBtn.addEventListener('click', function () { go(i + 1); });
@@ -82,6 +126,7 @@
   });
 
   show(0);
+  refreshWinnerWall();
   if (window.atomI18n) window.atomI18n.subscribe(function () { show(i); });
   start();
 })();
