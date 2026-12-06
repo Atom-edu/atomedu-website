@@ -9,6 +9,7 @@ const TEMPORARY_DEADLINES = new Map([
   ['2026-11-21', 20 * 60],
   ['2026-11-25', 20 * 60 + 30],
   ['2026-11-30', 21 * 60],
+  ['2026-12-06', 15 * 60],
 ]);
 const encoder = new TextEncoder();
 const chicagoClock = new Intl.DateTimeFormat('en-CA', {

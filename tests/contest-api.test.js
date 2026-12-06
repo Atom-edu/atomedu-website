@@ -171,6 +171,14 @@ test('November 30 artwork entries stay open until 9 PM Central only', () => {
   });
 });
 
+test('December 6 entries close early at 3 PM CST and judging opens', () => {
+  assert.equal(contestSchedule(new Date('2026-12-06T20:59:00Z')).phase, 'open');
+  assert.equal(contestSchedule(new Date('2026-12-06T20:59:00Z')).deadlineUtc, '2026-12-06T21:00:00.000Z');
+  assert.equal(contestSchedule(new Date('2026-12-06T21:00:00Z')).phase, 'judging');
+  assert.equal(contestSchedule(new Date('2026-12-07T02:30:00Z')).phase, 'results_pending');
+  assert.equal(contestSchedule(new Date('2026-12-07T03:30:00Z')).contestDate, '2026-12-07');
+});
+
 test('login uses signed expiring bearer tokens, explicit CORS, and rate limits', async () => {
   const { env } = makeEnv();
   const rejected = await call(env, '/judging/login', { method: 'POST', body: { password: 'wrong' } }, JUDGING);

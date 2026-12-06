@@ -25,7 +25,9 @@ The November 21, 2026 round has a one-time submission deadline of **20:00 CT**. 
 
 The November 25, 2026 round also has a one-time submission deadline of **20:30 CT**. Its judging phase begins at 20:30 and lasts until **22:30 CT**, when the next round opens.
 
-The November 30, 2026 round has a one-time submission deadline of **21:00 CT**. Judging starts then, and the next round opens at the standard **21:30 CT**. Later rounds return to the normal 18:00 submission deadline.
+The November 30, 2026 round has a one-time submission deadline of **21:00 CT**. Judging starts then, and the next round opens at the standard **21:30 CT**.
+
+The December 6, 2026 round was closed early at **15:00 CST** for judging. Its next round opens at the standard **21:30 CST**. Later rounds return to the normal 18:00 submission deadline.
 
 ## API contract
 
