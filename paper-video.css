@@ -1,0 +1,21 @@
+@font-face{font-family:'Eksell Display';src:url('/fonts/eksell-display-large.otf') format('opentype');font-display:swap}
+@font-face{font-family:'Goudy Old Style';src:url('/fonts/goudy-old-style.ttf') format('truetype');font-display:swap}
+:root{--ink:#282a2c;--ink-soft:#3e4142;--cream:#f4f1eb;--paper:#faf8f3;--accent:#b43841;--line:#d4d0c9}
+body{font-family:'Goudy Old Style',Georgia,serif;font-size:20px}
+.slide{background:#f6f3ed url('/images/paper-crumpled.jpg') center/cover}
+.slide::after{content:'';position:absolute;left:0;right:0;bottom:0;height:36px;background:url('/images/paper-tear-light.svg') center/100% 100% no-repeat;pointer-events:none}
+.slide-cover,.slide-close{background:#192430 url('/images/paper-crumpled.jpg') center/cover;background-blend-mode:multiply}
+.slide-cover::after,.slide-close::after{background-image:url('/images/paper-tear-dark.svg')}
+h1,h2,.brand,.closing-brand,.engine-words{font-family:'Eksell Display',Georgia,serif;font-weight:500;letter-spacing:-.05em}
+h1,h2{line-height:.89}.brand,.closing-brand{font-size:clamp(2.3rem,4vw,4rem)}
+.slide-copy>p:not(.eyebrow):not(.math-line):not(.scope-note),.cover-copy>p:not(.eyebrow),.tier-lines p{font-family:'Goudy Old Style',Georgia,serif}
+.slide-copy>p:not(.eyebrow):not(.math-line):not(.scope-note),.cover-copy>p:not(.eyebrow){font-size:clamp(1.5rem,2.2vw,2.1rem)}
+.product-frame img{border-radius:0;border:0;box-shadow:0 11px 28px #1e212424}.product-frame figcaption{font-family:'Goudy Old Style',Georgia,serif;font-size:1.15rem}
+.deck-controls{border-radius:0;border-color:#b7aea5;background:#f9f7f1 url('/images/paper-cotton.jpg') center/cover}.deck-controls button{border-radius:0;background:#b43841}
+.deck-progress span{background:#b43841}.slide-cover .eyebrow,.slide-close .eyebrow,.slide-close strong,.cover-formula .formula-correction{color:#da8890}
+.slide-engine,.slide-partners{background:#f9f7f1 url('/images/paper-cotton.jpg') center/cover}
+.brand img,.closing-brand img{border-radius:50%}
+
+.slide::after{bottom:-26px;height:60px;background:url('/images/edge-crumpled-a.png') center/100% 100% no-repeat;filter:drop-shadow(0 4px 3px #24201c25)}
+.slide-engine::after,.slide-partners::after{background-image:url('/images/edge-cotton-a.png')}
+.slide-cover::after,.slide-close::after{display:none}

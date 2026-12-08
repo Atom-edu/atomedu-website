@@ -20,7 +20,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="atomEDU" />
-  <meta property="og:title" content="atomEDU Proof Lab | Show the work. Find the step." />
+  <meta property="og:title" content="atomEDU Proof Lab | Follow the reasoning" />
   <meta property="og:description" content="A free, browser-based math solver and proof checker powered by atomEDU's own deterministic math engine." />
   <meta property="og:url" content="https://atom-edu.org/" />
   <meta property="og:image" content="https://atom-edu.org/images/atomedu-social.png" />
@@ -100,8 +100,11 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="paper-site.css?v=1" />
+  <link rel="stylesheet" href="/paper-finish.css?v=2" />
+  <script src="paper-contours.js" defer></script>
 </head>
-<body>
+<body class="page-home">
 
   <!-- Header -->
   <header class="site-header">
@@ -147,12 +150,12 @@
       </div>
       <div class="slide-scrim"></div>
       <div class="slide-content"><div class="inner">
-        <p class="slide-label">LIVE EVENT · FRIDAY, DECEMBER 4</p>
-        <h1 class="slide-title heading-display">ANNUAL ART COMPETITION</h1>
-        <p class="slide-sub">The canvas goes live Friday, December 4, 2026, 4:30–7:00 PM CST. Create in Proof Lab. Watch the art unfold and the judging happen in real time.</p>
+        <p class="slide-label">Annual art competition</p>
+        <h1 class="slide-title heading-display">Make art with math</h1>
+        <p class="slide-sub">The annual art competition prize giving ceremony is coming. Time TBD. Make graph art in Proof Lab and see the winning work.</p>
         <div class="slide-actions">
-          <a class="btn btn-accent" href="/art-contest">Competition details</a>
-          <a class="btn btn-light" href="/live">Watch the live stream</a>
+          <a class="btn btn-accent" href="/art-contest">Art competition</a>
+          <a class="btn btn-light" href="/live">Explore live</a>
         </div>
       </div></div>
     </article>
@@ -162,11 +165,11 @@
       <div class="slide-scrim"></div>
       <div class="slide-content"><div class="inner">
         <p class="slide-label">Check your work</p>
-        <h1 class="slide-title heading-display">Find the step that changed the answer.</h1>
+        <h1 class="slide-title heading-display">Find where the work changed</h1>
         <p class="slide-sub">Write your own solution. Proof Lab checks supported transitions and shows Ghost steps when you skip reasoning.</p>
         <div class="slide-actions">
           <a class="btn btn-accent" href="/proof-lab">Check my work</a>
-          <a class="btn btn-light" href="/features">See the features</a>
+          <a class="btn btn-light" href="/features">Explore features</a>
         </div>
       </div></div>
     </article>
@@ -176,7 +179,7 @@
       <div class="slide-scrim"></div>
       <div class="slide-content"><div class="inner">
         <p class="slide-label">Explore the graph</p>
-        <h1 class="slide-title heading-display">See the curve. Verify the proof.</h1>
+        <h1 class="slide-title heading-display">Explore curves and proofs</h1>
         <p class="slide-sub">Pan, zoom, and compare functions. A graph helps you explore; the math engine checks the reasoning.</p>
         <div class="slide-actions">
           <a class="btn btn-accent" href="/proof-lab">Open Proof Lab</a>
@@ -208,16 +211,18 @@
 
   <section class="teacher-release-strip" id="teachers-release" aria-labelledby="teachers-release-title">
     <div class="wrap teacher-release-inner">
-      <div><p class="kicker">New from atomEDU</p><h2 class="heading-display" id="teachers-release-title">Three ways to teach with atomEDU.</h2></div>
-      <dl class="teacher-release-facts"><div><dt>Live</dt><dd><a href="/teachers-orbit-make">Orbit Rooms</a></dd></div><div><dt>Quiz</dt><dd><a href="/teachers-quiz-make">Timed assessments</a></dd></div><div><dt>Homework</dt><dd><a href="/teachers-assignments">Shareable assignments</a></dd></div></dl>
+      <div><p class="kicker">New from atomEDU</p><h2 class="heading-display" id="teachers-release-title">Tools for the way you teach</h2></div>
+      <div class="teacher-release-facts"><a class="teacher-choice" href="/teachers-orbit-make"><span class="choice-type">Live</span><strong>Orbit Rooms</strong><span class="choice-action">Create a room <span aria-hidden="true">↗</span></span></a><a class="teacher-choice" href="/teachers-quiz-make"><span class="choice-type">Quiz</span><strong>Timed assessments</strong><span class="choice-action">Make a quiz <span aria-hidden="true">↗</span></span></a><a class="teacher-choice" href="/teachers-assignments"><span class="choice-type">Homework</span><strong>Shareable assignments</strong><span class="choice-action">Make an assignment <span aria-hidden="true">↗</span></span></a></div>
     </div>
   </section>
+
+  <section class="welcome-section section" aria-labelledby="welcome-title"><div class="wrap welcome-inner"><h2 class="heading-display" id="welcome-title">Welcome to atomEDU</h2><p>Math makes more sense when you can see the steps. Work through a problem, test your reasoning, and teach it together.</p><a class="textlink" href="/about">Meet the team <span aria-hidden="true">→</span></a></div></section>
 
   <section class="section home-explainer-section">
     <div class="wrap home-dual">
       <article>
         <p class="kicker">atomEDU Proof Lab</p>
-        <h2 class="block-title heading-display">Reason through the mathematics</h2>
+        <h2 class="block-title heading-display">Work through the math</h2>
         <div class="prose">
           <p>Proof Lab works through supported math problems and checks the reasoning, not just the final answer. Its rule-based engine handles the math directly in your browser.</p>
           <p>Use the visual editor, inspect a worked solution, or submit your own steps. Verified results stay separate from partial or unsupported work.</p>
@@ -226,7 +231,7 @@
       </article>
       <article>
         <p class="kicker">atomEDU for Teachers</p>
-        <h2 class="block-title heading-display">Create the room. Teach it live.</h2>
+        <h2 class="block-title heading-display">Bring the class together</h2>
         <div class="prose">
           <p>Build a one-time Orbit Room for live, question-by-question instruction, or launch a password-protected timed quiz in Atom Lockdown Browser.</p>
           <p>Students join with a code. Teachers get a live lobby, scoring, integrity events, individual results, and complete class analytics without creating accounts.</p>
@@ -252,18 +257,18 @@
     <div class="wrap home-dual">
       <article>
         <p class="kicker">Built, not wrapped</p>
-        <h2 class="block-title heading-display" id="credibility-title">Our engine does the mathematics.</h2>
+        <h2 class="block-title heading-display" id="credibility-title">Reasoning you can inspect</h2>
         <div class="prose">
-          <p>Proof Lab is not a chat interface placed over somebody else's model. atomEDU built the parser, exact arithmetic, solver routes, step verifier, proof certificates, practice generator, and graphing workspace that power the product.</p>
-          <p>Each supported result must survive explicit mathematical rules and certificate replay. If the engine cannot verify a case, Proof Lab labels the limit instead of inventing an answer.</p>
+          <p>atomEDU built the parser, exact arithmetic, step verifier, practice generator, and graphing workspace behind Proof Lab.</p>
+          <p>The engine checks supported results against its rules and replays proof certificates. When it cannot verify a result, Proof Lab shows the limit.</p>
         </div>
       </article>
       <article>
         <p class="kicker">Connected by choice</p>
-        <h2 class="block-title heading-display">Partners build trust. Integrations prove utility.</h2>
+        <h2 class="block-title heading-display">Take your work elsewhere</h2>
         <div class="prose">
-          <p>Official partners show that outside organizations are willing to work with atomEDU. Product integrations show that Proof Lab fits into the tools students and teachers already use.</p>
-          <p>The logos are supporting evidence, not borrowed credibility. Google, GitHub, Notion, Dropbox, and other integrations do not perform or certify the math. The verification engine remains atomEDU's own technology.</p>
+          <p>Our partners help us reach more students. Graph exports let you take work to the tools you already use.</p>
+          <p>Save a graph to Drive, Notion, Dropbox, or GitHub, or share it with Google Classroom. The math still runs in Proof Lab.</p>
         </div>
       </article>
     </div>
@@ -341,18 +346,9 @@
     </div>
   </section>
 
-  <section class="section faq-section" aria-labelledby="faq-title">
-    <div class="wrap col">
-      <p class="kicker">Questions, answered</p>
-      <h2 class="block-title heading-display" id="faq-title">What makes atomEDU different?</h2>
-      <div class="qa">
-        <div><h3>What is atomEDU?</h3><p>atomEDU is the team behind Proof Lab, a free browser-based learning tool for solving supported math, checking student reasoning, generating practice, and exploring graphs.</p></div>
-        <div><h3>Is atomEDU an AI wrapper?</h3><p>No. Proof Lab uses atomEDU's own deterministic symbolic math engine. It parses the problem, applies explicit rules, tracks restrictions, and replays proof certificates before it displays a verified result.</p></div>
-        <div><h3>What is Proof Lab?</h3><p>Proof Lab is a math solver, step checker, practice generator, and graphing workspace for selected Algebra 1, Algebra 2, Geometry, and Precalculus topics.</p></div>
-        <div><h3>Is Proof Lab free and private?</h3><p>Yes. Proof Lab requires no account, and supported symbolic work runs directly in your browser. Work stays in the current session unless you choose to export or share it.</p></div>
-      </div>
-    </div>
-  </section>
+  <section class="section community-section" aria-labelledby="community-title"><div class="wrap community-layout"><div class="community-copy"><h2 class="block-title heading-display" id="community-title">Meet the people behind atomEDU</h2><p>Started by three students in Missouri, atomEDU puts the work in view. Solve, check, graph, teach, and make something of your own.</p></div><div class="community-stats"><div class="stat-paper stat-one"><span class="stat-art" aria-hidden="true"></span><strong>3</strong><span>student founders</span></div><div class="stat-paper stat-two"><span class="stat-art" aria-hidden="true"></span><strong>4</strong><span>math subject areas</span></div><div class="stat-paper stat-three"><span class="stat-art" aria-hidden="true"></span><strong>0</strong><span>accounts needed for Proof Lab</span></div></div></div></section>
+
+  <section class="section faq-section" aria-labelledby="faq-title"><div class="wrap faq-layout"><div class="faq-heading"><h2 class="block-title heading-display" id="faq-title">FAQ</h2></div><div class="faq-rows"><details class="faq-item"><summary>What is atomEDU?</summary><p>We make Proof Lab and classroom tools. Proof Lab solves supported math problems, checks steps, generates practice, and graphs functions.</p></details><details class="faq-item"><summary>How does Proof Lab check a step?</summary><p>Its symbolic math engine applies explicit rules and checks the result. If it cannot verify a step, it says so.</p></details><details class="faq-item"><summary>What can teachers do?</summary><p>Create an Orbit Room, run a timed assessment, or share an assignment. Students join with a code or link.</p></details><details class="faq-item"><summary>Is it free?</summary><p>Yes. Proof Lab and the standalone classroom tools are free to use without an account.</p></details></div></div></section>
   </main>
 
   <!-- Footer -->
@@ -363,11 +359,11 @@
           <img class="bg" src="images/footer.svg" alt="" />
           <div class="shade"></div>
           <div class="content">
-            <h2 class="heading-display">Bring the math. Show the proof.</h2>
+            <h2 class="heading-display">Bring your math to Proof Lab</h2>
             <p>Solve a problem, check your own steps, or generate a new one. Proof Lab is free and runs in your browser.</p>
             <div class="actions">
               <a class="btn btn-accent" href="/proof-lab">Start math</a>
-              <a class="btn btn-light" href="/features">See the features</a>
+              <a class="btn btn-light" href="/features">Explore features</a>
             </div>
           </div>
         </div>
@@ -377,10 +373,9 @@
               <img class="mark" src="images/logo.svg" alt="" style="width:32px;height:32px" />
               <span class="word" style="color:#f1ece4">atom<b>EDU</b></span>
             </div>
-            <p class="about">A free math proof tool for working through problems, checking reasoning, and seeing where a step goes wrong.</p>
+            <p class="about">Free math tools for solving, checking, and teaching.</p>
           </div>
           <div>
-            <h4>Product</h4>
             <ul>
               <li><a href="/proof-lab">Proof Lab</a></li>
               <li><a href="/features">Features</a></li>
@@ -388,14 +383,12 @@
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
             <ul>
               <li><a href="/about">About</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div>
-            <h4>Legal</h4>
             <ul>
               <li><a href="/legal#privacy">Privacy</a></li>
               <li><a href="/legal#terms">Terms</a></li>

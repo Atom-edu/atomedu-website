@@ -68,10 +68,10 @@ for (const page of marketingPages) {
       assert.match(mobile, new RegExp(`data-nav="${route}"`));
     }
     assert.match(html, /<footer class="site-footer">/);
-    assert.match(html, /Bring the math\. Show the proof\./);
+    assert.match(html, /Bring your math to Proof Lab/);
     assert.match(html, /<a class="btn btn-accent" href="\/proof-lab">Start math<\/a>/);
     assert.doesNotMatch(html, /<a\b[^>]*href="[^"]+\.html(?:[#?"])/, 'public links use clean routes');
-    assert.doesNotMatch(html, /[—–·]/, 'public copy avoids dash and dot separators');
+    assert.doesNotMatch(html, /<h[1-6][^>]*>[^<]*[.!?]\s+[A-Z][^<]*[.!?]/, 'headings avoid clipped sentence chains');
     assert.doesNotMatch(html, /\bphysics\b|five modes|math lab/i);
   });
 }
@@ -119,17 +119,17 @@ test('legacy demos forward into the current proof tool', () => {
   assert.match(read('lab-projectile.html'), /http-equiv="refresh" content="0;url=\/proof-lab"/);
 });
 
-test('home promotes atomEDU for Teachers with three distinct carousel backgrounds', () => {
+test('home promotes atomEDU for Teachers with distinct carousel media', () => {
   const home = read('index.html');
-  assert.match(home, /atomEDU for Teachers is here\./);
-  assert.match(home, /Build live Orbit Rooms, timed quizzes, and shareable assignments\./);
-  assert.match(home, /href="\/teachers">Explore for Teachers<\/a>/);
+  assert.match(home, /Tools for the way you teach/);
   assert.match(home, /id="teachers-release"/);
-  assert.match(home, /href="\/teachers-orbit-make">Orbit Rooms<\/a>/);
-  assert.match(home, /href="\/teachers-assignments">Shareable assignments<\/a>/);
+  assert.match(home, /class="teacher-choice" href="\/teachers-orbit-make"/);
+  assert.match(home, /class="teacher-choice" href="\/teachers-quiz-make"/);
+  assert.match(home, /class="teacher-choice" href="\/teachers-assignments"/);
   assert.match(home, /"@id": "https:\/\/atom-edu\.org\/teachers#app"/);
   assert.doesNotMatch(home, /atomEDU launches tonight|Proof Lab goes live today|"@type": "Event"/);
-  assert.match(home, /images\/bg1\.png/);
+  assert.match(home, /class="slide slide-annual is-active"/);
+  assert.match(home, /class="winner-wall"/);
   assert.match(home, /images\/bg2\.jpg/);
   assert.match(home, /images\/bg3\.jpg/);
   assert.doesNotMatch(home, /images\/bg[23]\.svg/);
@@ -154,7 +154,9 @@ test('public pages expose canonical discovery metadata and a crawlable site map'
     const html = read(page);
     assert.match(html, new RegExp(`<link rel="canonical" href="${canonical.replaceAll('.', '\\.')}`));
     assert.match(html, /property="og:title"/);
-    assert.match(html, /property="og:image" content="https:\/\/atom-edu\.org\/images\/atomedu-social\.png"/);
+    const socialImage = page === 'art-contest.html' ? 'annual-art-competition.png' : 'atomedu-social.png';
+    assert.match(html, new RegExp(`property="og:image" content="https:\\/\\/atom-edu\\.org\\/images\\/${socialImage.replaceAll('.', '\\.')}"`));
+    assert.ok(existsSync(resolve(root, `images/${socialImage}`)));
     assert.match(html, /name="robots" content="index, follow/);
   }
   assert.ok(existsSync(resolve(root, '404.html')));
@@ -167,9 +169,9 @@ test('public pages expose canonical discovery metadata and a crawlable site map'
 
 test('home explains the in-house engine and the role of partners and integrations', () => {
   const home = read('index.html');
-  assert.match(home, /Proof Lab is not a chat interface placed over somebody else's model/);
-  assert.match(home, /Partners build trust\. Integrations prove utility\./);
-  assert.match(home, /Is atomEDU an AI wrapper\?/);
+  assert.match(home, /atomEDU built the parser, exact arithmetic, step verifier, practice generator, and graphing workspace/);
+  assert.match(home, /The engine checks supported results against its rules and replays proof certificates/);
+  assert.match(home, /Our partners help us reach more students/);
   assert.match(home, /"@type": "FAQPage"/);
   assert.match(home, /"@id": "https:\/\/atom-edu\.org\/teachers#app"/);
 });
@@ -274,7 +276,9 @@ test('about page shows three matching founder cards without the old group photo'
     assert.match(about, new RegExp(`images/${image.replace('.', '\\.')}`));
     assert.ok(existsSync(resolve(root, `images/${image}`)));
   }
-  assert.equal((about.match(/Co-founder and owner/g) || []).length, 3);
+  assert.match(about, /CEO &amp; Co-founder/);
+  assert.match(about, /COO &amp; Co-founder/);
+  assert.match(about, /CDO \(Chief Diversity Officer\) &amp;&nbsp;Co-founder/);
   assert.doesNotMatch(about, /Aryan Patel|patel\.jpeg/);
   assert.doesNotMatch(about, /founders-group\.jpg|founder-group wrap/);
 });

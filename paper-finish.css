@@ -1,0 +1,118 @@
+@font-face{font-family:Eksell Display;src:url('/fonts/eksell-display-large.otf') format('opentype');font-display:swap;font-weight:400 900}
+@font-face{font-family:Eksell Display Medium;src:url('/fonts/eksell-display-medium.otf') format('opentype');font-display:swap}
+@font-face{font-family:Goudy Old Style;src:url('/fonts/goudy-old-style.ttf') format('truetype');font-display:swap}
+:root{--cream:#eeeae3;--cream-raised:#f9f7f1;--ink:#282a2c;--ink-soft:#3e4142;--accent:#b43841;--accent-deep:#8f2530;--dark:#192430;--paper-blue:#3b88ad;--paper-yellow:#d28b20;--max:86rem}
+html{scroll-padding-top:80px}body{font-family:'Goudy Old Style',Georgia,serif;font-size:20px;line-height:1.52;overflow-x:clip}
+.heading-display,h1,h2,h3,.page-title,.block-title,.partners-title,.footer-banner h2,.brand .word{font-family:'Eksell Display',Georgia,serif!important;font-weight:500!important;letter-spacing:-.045em}
+p,.lead,.prose,.classes,.qa,.footer-banner p,.footer-cols .about{font-family:'Goudy Old Style',Georgia,serif}
+.section .lead{font-size:clamp(1.42rem,2.2vw,2rem)}.prose{font-size:clamp(1.2rem,1.65vw,1.55rem);line-height:1.52}
+.kicker,.section-index,.contest-eyebrow,.slide-label,.annual-topline,.section-aside{display:none!important}
+h1.page-title{font-size:clamp(5rem,10vw,10.5rem);line-height:.86;max-width:none}h2.block-title{font-size:clamp(3.8rem,6vw,7rem);line-height:.92}.section>.wrap.col:first-child .page-title::after,.slide-title::after{content:'';display:block;width:min(42vw,470px);height:20px;margin-top:.16em;background:url('/images/brush-underline.svg') left center/100% 100% no-repeat;clip-path:none;transform:none}
+.home-dual article::before,.mode::before{display:none!important}.home-dual article{padding-block:1rem}.home-dual .block-title{max-width:11ch}.home-dual .textlink{margin-top:1rem}
+.site-header,.site-header.scrolled{background:#f6f3ec url('/images/paper-cotton.jpg') center/1050px auto;box-shadow:0 7px 12px #27221b0f}.brand .word{font-size:1.75rem}.nav a{font-family:'Space Grotesk',sans-serif}.nav .cta{color:#fff}
+.btn-light:hover,.btn-ghost:hover,.slide-actions .btn-light:hover,.footer-banner .btn-light:hover{color:#191e21;background:#f8f4e9;border-color:#191e21}
+/* Paper edges use illustrated SVG sheets with a textured, irregular fiber edge. */
+.band,.home-explainer-section,.faq-section,.credibility-section,.partners-section{background:#f9f7f1 url('/images/paper-cotton.jpg') center/1100px auto;border:0;box-shadow:none}
+.band::after,.home-explainer-section::after,.credibility-section::after,.partners-section::after,.faq-section::after,.welcome-section::after,.teacher-release-strip::after,.community-section::after{content:'';display:block;position:absolute;z-index:3;left:0;right:0;bottom:-50px;height:56px;background:url('/images/paper-tear-light.svg') center top/100% 100% no-repeat;clip-path:none;filter:none;pointer-events:none}
+.board{height:clamp(640px,72vw,850px);overflow:hidden}.board::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:52px;z-index:6;background:url('/images/paper-tear-light.svg') center/100% 100% no-repeat;pointer-events:none}.slide-content .inner{max-width:min(63vw,830px)}.slide-title{font-size:clamp(4.9rem,9.6vw,10.7rem);line-height:.84;letter-spacing:-.055em;max-width:10ch}.slide-sub{font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.36}.board-edge{width:70px}.board-edge .arrow{opacity:1!important;width:52px;height:52px;color:var(--ink);background:#fbf8f2d9;border:1px solid #8f8880}.board-edge .arrow:hover{color:#fff;background:var(--accent)}.board-dots{bottom:45px}.board-foot{z-index:8}
+.paper-contours{right:-5%;top:-12%;width:min(82%,1150px);height:130%;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}.paper-contours path{stroke:#b73b45;stroke-width:1.3;stroke-opacity:.52;stroke-dasharray:100;stroke-dashoffset:100;animation:paper-spiral 5s ease-in-out .15s forwards}@keyframes paper-spiral{to{stroke-dashoffset:0}}
+/* Three translucent entry sheets, each with a real image edge. */
+.teacher-release-strip{background:#f6f2eb url('/images/paper-crumpled.jpg') center/1450px auto;border:0}.teacher-release-strip::after{background-image:url('/images/paper-tear-light.svg')}.teacher-release-inner{padding-block:clamp(5.5rem,8vw,9rem)}.teacher-release-strip h2{font-size:clamp(4rem,7vw,7.5rem);max-width:12ch;line-height:.88}.teacher-release-facts{gap:clamp(.8rem,2vw,1.8rem);margin-top:3rem}.teacher-release-facts .teacher-choice{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(330px,33vw,450px);padding:clamp(1.5rem,3vw,3rem);color:#fff;background:linear-gradient(#3d89ac95,#3d89ac95),url('/images/paper-crumpled.jpg') center/cover;transition:background-color .3s,transform .3s,filter .3s;text-decoration:none;overflow:hidden}.teacher-release-facts .teacher-choice:nth-child(2){background-image:linear-gradient(#b9404997,#b9404997),url('/images/paper-crumpled.jpg')}.teacher-release-facts .teacher-choice:nth-child(3){background-image:linear-gradient(#d1912ba3,#d1912ba3),url('/images/paper-crumpled.jpg')}.teacher-choice::before{content:'';width:60%;height:49%;margin:auto auto 1rem;background:url('/images/paper-orbit.svg') center/contain no-repeat;filter:brightness(0) invert(1);opacity:.92}.teacher-choice:nth-child(2)::before{background-image:url('/images/paper-quiz.svg')}.teacher-choice:nth-child(3)::before{background-image:url('/images/paper-homework.svg')}.teacher-choice::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:45px;background:url('/images/paper-tear-light.svg') center/100% 100%;pointer-events:none}.teacher-choice:hover,.teacher-choice:focus-visible{transform:translateY(-6px);filter:saturate(1.7) contrast(1.05)}.teacher-choice .choice-type{font:700 .77rem 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.1em}.teacher-choice strong{font:500 clamp(2.2rem,3vw,3.5rem)/.93 'Eksell Display',Georgia,serif;max-width:8ch;margin:.5rem 0}.teacher-choice .choice-action{font:700 .8rem 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid #fff;width:fit-content;padding-bottom:.35rem;margin-bottom:2rem}.teacher-choice:focus-visible{outline:3px solid #182530;outline-offset:4px}
+.welcome-section{position:relative;min-height:650px;display:flex;align-items:center;background:#f9f7f1 url('/images/paper-cotton.jpg') center/1100px auto;overflow:hidden}.welcome-section::before{content:'';position:absolute;right:3%;top:1%;width:min(55vw,720px);height:100%;background:url('/images/hourglass-engraving.svg') center/contain no-repeat;opacity:.105;transform:rotate(9deg)}.welcome-inner{position:relative;z-index:1;width:100%}.welcome-section h2{font-size:clamp(5rem,10vw,11rem);line-height:.85;max-width:9ch}.welcome-section p{font-size:clamp(1.5rem,2.2vw,2rem);max-width:38rem;margin:2.2rem 0 1rem}.welcome-section .textlink{font-size:.88rem}
+.credibility-section::before{background-image:url('/images/eye-engraving.svg');width:min(42vw,630px);opacity:.1}.partners-section::before{content:'';position:absolute;right:0;top:0;width:32vw;height:100%;background:url('/images/compass-engraving.svg') center/contain no-repeat;opacity:.07;pointer-events:none}.partner-logo-row{gap:1.5rem;margin-top:3rem}.partner-logo-unit{position:relative;min-height:clamp(220px,27vw,360px);background:#fdfbf6 url('/images/paper-cotton.jpg') center/cover;border:0;display:grid;place-items:center;box-shadow:0 8px 22px #24201b18}.partner-logo-unit::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:35px;background:url('/images/paper-tear-light.svg') center/100% 100%;pointer-events:none}.partner-mark{width:75%;max-width:420px}.partner-mark img{width:100%;height:auto;max-height:240px;object-fit:contain}.partners-title{font-size:clamp(4.5rem,7vw,8rem)}
+.community-section{background:#eef0ef url('/images/paper-crumpled.jpg') center/cover;position:relative}.community-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,6rem);align-items:start}.community-copy h2{max-width:10ch}.community-copy p{font-size:clamp(1.35rem,1.8vw,1.75rem);max-width:35rem}.community-stats{display:grid;gap:1.3rem}.stat-paper{position:relative;min-height:210px;display:grid;grid-template-columns:32% 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:1.6rem 2rem;background:#faf9f5 url('/images/paper-cotton.jpg') center/cover;box-shadow:0 4px 14px #25221b12}.stat-paper::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:28px;background:url('/images/paper-tear-light.svg') center/100% 100%}.stat-art{grid-row:1/3;width:100%;height:150px;background:url('/images/hourglass-engraving.svg') center/contain no-repeat;opacity:.8}.stat-two .stat-art{background-image:url('/images/compass-engraving.svg')}.stat-three .stat-art{background-image:url('/images/eye-engraving.svg')}.stat-paper strong{align-self:end;font:500 clamp(4rem,6vw,7rem)/.8 'Eksell Display',serif}.stat-paper>span:last-child{align-self:start;color:var(--accent);font-size:1.5rem}
+.faq-section{position:relative;background:#f0efec url('/images/paper-crumpled.jpg') center/cover}.faq-section::before{content:'';position:absolute;left:1%;top:5%;width:min(44vw,660px);height:620px;background:url('/images/typewriter-engraving.svg') center/contain no-repeat;opacity:.12}.faq-layout{display:grid;grid-template-columns:42% 58%;gap:2rem;max-width:86rem;position:relative;z-index:1}.faq-heading h2{font-size:clamp(7rem,12vw,14rem);line-height:.8}.faq-rows{display:grid;gap:1rem}.faq-item{background:#fcfbf8 url('/images/paper-cotton.jpg') center/cover;box-shadow:0 5px 12px #29221c12;position:relative;padding:0 2.2rem 1.5rem}.faq-item::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:30px;background:url('/images/paper-tear-light.svg') center/100% 100%;pointer-events:none}.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.6rem 0;font:500 clamp(1.7rem,2.5vw,2.65rem)/1.03 'Eksell Display',Georgia,serif}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:'+';display:grid;place-items:center;flex:none;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;font:400 2rem/1 'Goudy Old Style',serif}.faq-item[open] summary{color:var(--accent)}.faq-item[open] summary::after{content:'−'}.faq-item p{font-size:clamp(1.23rem,1.7vw,1.65rem);line-height:1.4;margin:0 0 1.5rem;color:var(--ink-soft)}
+/* Founders as circular portraits with separate paper name slips. */
+.founder-grid{max-width:86rem;gap:clamp(1rem,3vw,3rem);align-items:start;margin-top:3rem}.founder-card{border:0;background:transparent;box-shadow:none;overflow:visible}.founder-card img{display:block;width:min(100%,340px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto;filter:none}.founder-slip{position:relative;margin-top:-1.4rem;padding:1.8rem 1.5rem 2.1rem!important;background:#faf8f3 url('/images/paper-cotton.jpg') center/cover;border:0!important;box-shadow:0 6px 17px #271f181c}.founder-slip::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:30px;background:url('/images/paper-tear-light.svg') center/100% 100%}.founder-slip h3{font-size:clamp(1.9rem,2.5vw,2.8rem)}.founder-slip p{font:1.2rem 'Goudy Old Style',serif;text-transform:none;letter-spacing:0;color:var(--accent)}.founder-slip details{position:absolute;right:1.3rem;top:1.4rem;z-index:2}.founder-slip details summary{list-style:none;display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;font:1.8rem 'Goudy Old Style',serif;cursor:pointer}.founder-slip details summary::-webkit-details-marker{display:none}.founder-slip details[open]{position:static}.founder-slip details[open] summary{position:absolute;right:1.3rem;top:1.4rem}.founder-slip details>p{padding-top:.9rem;color:var(--ink-soft);font-size:1.25rem}.founder-note{position:relative;width:fit-content;max-width:34rem;padding:1.8rem 2.2rem;margin:2.2rem 0 0 auto;background:#fcfbf8 url('/images/paper-cotton.jpg') center/cover;color:var(--accent);font-size:1.6rem;text-align:center;box-shadow:0 5px 12px #201f1a13}.founder-note::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:24px;background:url('/images/paper-tear-light.svg') center/100% 100%}
+/* A strong dark final sheet and legible footer identity. */
+.site-footer{position:relative;margin-top:48px;background:#192430 url('/images/paper-crumpled.jpg') center/1450px auto;background-blend-mode:multiply}.site-footer::before{content:'';position:absolute;top:-48px;left:0;right:0;height:55px;background:url('/images/paper-tear-dark.svg') center/100% 100% no-repeat;pointer-events:none}.footer-banner{min-height:450px;background:transparent}.footer-banner .shade{background:transparent}.footer-banner .content{max-width:70rem;padding:clamp(4rem,7vw,7rem) clamp(1.5rem,5vw,5rem)}.footer-banner h2{font-size:clamp(5rem,9vw,11rem);line-height:.85;max-width:11ch}.footer-banner p{font-size:clamp(1.35rem,2vw,1.8rem);max-width:35rem}.footer-banner .actions{margin-top:2.5rem}.footer-banner .btn-accent{border:2px solid #d56b73;background:transparent;border-radius:50%;min-width:190px;min-height:76px;font:1.45rem 'Goudy Old Style',serif;text-transform:none;letter-spacing:0;transform:rotate(-3deg)}.footer-banner .btn-accent:hover{background:var(--accent);color:#fff}.footer-banner .btn-light{border-color:#d6d8d8;color:#fff}.footer-cols{border-top:1px solid #ffffff47;padding-top:3rem;align-items:start}.footer-cols .brand .word{color:#fff!important;font-size:2.5rem}.footer-cols .brand .mark{filter:brightness(0) invert(1);opacity:.94}.footer-cols ul{margin-top:1rem}.footer-cols a{font-family:'Goudy Old Style',serif;font-size:1.4rem}.footer-cols .about{font-size:1.25rem;max-width:28rem}.footer-cols h4{display:none!important}
+@media(max-width:860px){.community-layout,.faq-layout{grid-template-columns:1fr}.faq-section::before{left:auto;right:0;top:0;opacity:.07}.faq-rows{max-width:100%}.founder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-contours{right:-40%;width:120%}}
+@media(max-width:620px){body{font-size:18px}.board{height:min(760px,calc(100svh - var(--header-h)));min-height:590px}.slide-content{padding:0 1.15rem 95px}.slide-content .inner{max-width:100%}.slide-title{font-size:clamp(4rem,15vw,6.6rem)}.slide-sub{font-size:1.18rem;line-height:1.35;max-width:21rem}.slide-title::after{width:200px}.board-edge{display:flex!important;top:auto;bottom:42px;height:54px;width:auto;z-index:9}.board-edge.left{left:auto;right:82px;padding:0}.board-edge.right{right:17px;padding:0}.board-edge .arrow{width:48px;height:48px}.board-dots{bottom:54px;left:20px}.board-foot{display:none}.teacher-release-inner{padding-block:5rem}.teacher-release-strip h2{font-size:4.3rem}.teacher-release-facts{grid-template-columns:1fr}.teacher-release-facts .teacher-choice{min-height:310px}.teacher-choice::before{height:130px;width:150px;margin-left:0}.welcome-section{min-height:560px}.welcome-section h2{font-size:clamp(4.7rem,17vw,7rem)}.welcome-section::before{width:90vw;right:-36%;opacity:.08}.community-stats{gap:1rem}.stat-paper{min-height:160px}.stat-art{height:105px}.faq-heading h2{font-size:7rem}.faq-item{padding:0 1.2rem 1rem}.faq-item summary{font-size:2rem}.founder-grid{grid-template-columns:1fr}.founder-card img{width:min(75vw,320px)}.founder-note{margin-left:0}.partner-logo-row{grid-template-columns:1fr}.partner-logo-unit{min-height:230px}.footer-banner h2{font-size:clamp(4.8rem,16vw,7rem)}.footer-banner .actions{display:flex;flex-wrap:wrap}.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.footer-cols>div:first-child{grid-column:1/-1}.paper-contours{right:-75%;width:175%;opacity:.35}}
+@media(prefers-reduced-motion:reduce){.paper-contours path{animation:none;stroke-dashoffset:0}.teacher-choice{transition:none}}
+/* Distinct engravings on each public opener. */
+.page-about main>.section:first-child::before{background-image:url('/images/eye-engraving.svg');opacity:.12}.page-features main>.section:first-child::before{background-image:url('/images/compass-engraving.svg');opacity:.11}.page-learn main>.section:first-child::before{background-image:url('/images/hourglass-engraving.svg');opacity:.1}.page-contact main>.section:first-child::before{background-image:url('/images/typewriter-engraving.svg');opacity:.1}.page-legal main>.section:first-child::before{background-image:url('/images/eye-engraving.svg');opacity:.08}
+/* Illustrated tears on all feature sheets. */
+.mode,.mode:first-child{position:relative;clip-path:none;overflow:hidden;padding-bottom:2.4rem}.mode::after,.deflist>div::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:31px;background:url('/images/paper-tear-light.svg') center/100% 100% no-repeat;pointer-events:none}.deflist>div{position:relative;padding-bottom:2rem}.aside-facts span{display:none}.teacher-choice .choice-type{display:none}
+/* Keep the contour lines nested and away from the slide copy. */
+.paper-contours{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 20%,#000 48%);mask-image:linear-gradient(90deg,transparent 0%,transparent 20%,#000 48%)}
+.paper-contours path{stroke-opacity:.43}
+.community-section::before{content:'';position:absolute;left:-3%;top:7%;width:min(44vw,650px);height:min(55vw,620px);background:url('/images/elephant-engraving.svg') center/contain no-repeat;opacity:.095;pointer-events:none}
+.community-layout{position:relative;z-index:1}
+.contact-faq{margin-top:2.4rem;max-width:58rem}
+
+/* Each exposed edge uses the material of the sheet above it. The transparent
+   part of the image lets the next section show through. */
+.band::after,.home-explainer-section::after,.credibility-section::after,.partners-section::after,.faq-section::after,.welcome-section::after,.teacher-release-strip::after,.community-section::after{
+  bottom:-26px;height:60px;background:url('/images/edge-cotton-a.png') center/100% 100% no-repeat;
+  filter:drop-shadow(0 4px 3px #24201c25);
+}
+.teacher-release-strip::after,.community-section::after,.faq-section::after{background-image:url('/images/edge-crumpled-b.png')}
+.welcome-section{overflow:visible}
+.board{overflow:visible;border-bottom:0}
+.board::after{bottom:-26px;height:60px;background:url('/images/edge-crumpled-a.png') center/100% 100% no-repeat;filter:drop-shadow(0 4px 3px #24201c25)}
+.paper-contours{right:0;overflow:hidden}
+.welcome-section::before{right:7%}
+
+/* A single mask cuts the actual card background, including its texture. */
+.teacher-choice,.partner-logo-unit,.stat-paper,.faq-item,.founder-slip,.founder-note,.mode,.deflist>div{
+  -webkit-mask-image:linear-gradient(#000 0 0),url('/images/edge-mask-bottom.png');
+  mask-image:linear-gradient(#000 0 0),url('/images/edge-mask-bottom.png');
+  -webkit-mask-size:100% calc(100% - 36px),100% 54px;
+  mask-size:100% calc(100% - 36px),100% 54px;
+  -webkit-mask-position:top,bottom;
+  mask-position:top,bottom;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.teacher-choice::after,.partner-logo-unit::after,.stat-paper::after,.faq-item::after,.founder-slip::after,.founder-note::after,.mode::after,.deflist>div::after{display:none}
+.teacher-release-facts .teacher-choice{background:#317fa4 url('/images/paper-blue.jpg') center/cover;overflow:visible}
+.teacher-release-facts .teacher-choice:nth-child(2){background:#aa3b47 url('/images/paper-red.jpg') center/cover}
+.teacher-release-facts .teacher-choice:nth-child(3){background:#c78c36 url('/images/paper-gold.jpg') center/cover}
+.teacher-choice .choice-action{margin-bottom:2.3rem}
+.founder-slip{padding-bottom:2.8rem!important}
+.founder-slip>p{max-width:calc(100% - 1rem);line-height:1.25}
+
+/* The last light sheet closes over the dark footer. */
+main>:last-child::after{display:none}
+.site-footer{margin-top:0;background:#192430 url('/images/paper-crumpled.jpg') center/1450px auto;background-blend-mode:multiply;z-index:4}
+.site-footer::before{top:-34px;height:60px;background:url('/images/edge-cotton-b.png') center/100% 100% no-repeat;filter:drop-shadow(0 5px 4px #090e1390);z-index:5}
+.footer-banner .content{width:min(100%,82rem);max-width:82rem;padding-bottom:3.8rem}
+.footer-banner .actions{justify-content:center;align-items:center;gap:clamp(1rem,3vw,2.5rem);width:min(100%,55rem);margin:3rem auto 0}
+.footer-banner .btn-accent{position:relative;display:grid;place-items:center;min-width:236px;min-height:92px;border:0;background:transparent;transform:none;isolation:isolate;white-space:nowrap}
+.footer-banner .btn-accent::before{content:'';position:absolute;inset:3px;background:url('/images/brush-circle.svg') center/100% 100% no-repeat;z-index:-1;transition:transform .2s ease}
+.footer-banner .btn-accent:hover::before{transform:scale(1.045)}
+.footer-banner .btn-accent:hover{background:transparent;color:#fff}
+.footer-banner .btn-light{min-height:76px}
+
+.page-contact main>.section:first-child::before{background-image:url('/images/letter-engraving.svg');opacity:.16}
+.live-caption{color:#282a2c}
+.live-kicker,.live-viewers span{color:#4f5660}
+.live-kicker{font-size:13px;letter-spacing:.08em}
+.live-viewers span{font-size:13px;font-weight:700}
+.live-viewers strong{color:#25282b}
+.live-kicker span{background:#58636b}
+.live-kicker,.live-viewers span{font-size:16px;font-weight:700;letter-spacing:.055em}
+.live-viewers strong{font-size:38px}
+.live-caption{gap:1.5rem}
+.schedule-panel{background:#faf8f3 url('/images/paper-cotton.jpg') center/cover;border:1px solid #cfc8bc;border-left:5px solid var(--accent);padding:1.3rem 1.5rem;box-shadow:0 4px 12px #302b2410}
+.schedule-panel small{color:#8f2530;background:transparent;font-family:'Space Grotesk',sans-serif;letter-spacing:.08em;font-size:.78rem}
+.schedule-panel strong{color:#25282b;font-size:1.3rem}
+.schedule-panel span:not(.schedule-icon){color:#3e4142;font-size:1rem;line-height:1.45}
+.schedule-panel .schedule-icon{color:#636e72}
+.faq-section::before{background-image:url('/images/proof-engraving.svg');opacity:.09}
+.page-about main>.section:first-child,.page-features main>.section:first-child,.page-learn main>.section:first-child,.page-contact main>.section:first-child,.page-legal main>.section:first-child{position:relative}
+.page-about main>.section:first-child::after,.page-features main>.section:first-child::after,.page-learn main>.section:first-child::after,.page-contact main>.section:first-child::after,.page-legal main>.section:first-child::after{
+  content:'';position:absolute;left:0;right:0;bottom:-26px;height:60px;z-index:4;
+  background:url('/images/edge-crumpled-a.png') center/100% 100% no-repeat;
+  filter:drop-shadow(0 4px 3px #24201c25);pointer-events:none;
+}
+
+@media(max-width:620px){
+  .paper-contours{right:0;width:100%;overflow:hidden}
+  .welcome-section::before{right:4%;width:70vw;transform:none}
+  main>.section:first-child::before{right:0;width:min(72vw,320px)}
+  .annual-layout h2{font-size:clamp(2.8rem,11vw,3.7rem)}
+  .footer-banner .actions{flex-direction:column;align-items:center;margin-top:2.4rem}
+  .footer-banner .btn-accent,.footer-banner .btn-light{width:min(100%,270px)}
+  .site-footer::before{top:-27px;height:48px}
+}

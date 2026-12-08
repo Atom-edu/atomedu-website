@@ -21,8 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;0,9..144,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=founders-3" />
+  <link rel="stylesheet" href="paper-site.css?v=1" />
+  <link rel="stylesheet" href="/paper-finish.css?v=2" />
 </head>
-<body>
+<body class="page-about">
 
   <!-- Header -->
   <header class="site-header">
@@ -61,15 +63,15 @@
   <section class="section" style="padding-top:calc(var(--header-h) + 3rem)">
     <div class="wrap col">
       <p class="kicker">About</p>
-      <h1 class="page-title heading-display">About atomEDU</h1>
-      <p class="lead" style="margin-top:1rem">atomEDU makes Proof Lab: a free tool for showing math steps and checking whether they hold up. It is built around explicit rules and honest limits, not an AI chat pretending every answer is certain.</p>
+      <h1 class="page-title heading-display">Meet atomEDU</h1>
+      <p class="lead" style="margin-top:1rem">atomEDU makes Proof Lab: a free tool for showing math steps and checking whether they hold up. Its math engine checks supported steps with explicit rules and shows when it reaches a limit.</p>
     </div>
   </section>
 
   <section class="section band">
     <div class="wrap col">
       <p class="kicker">Why</p>
-      <h2 class="block-title heading-display">Why it exists</h2>
+      <h2 class="block-title heading-display">Why we started</h2>
       <div class="prose" style="margin-top:1rem">
         <p>An answer alone does not tell you where your reasoning changed course. We wanted a place to enter the math naturally, inspect a worked solution, and test the steps you wrote yourself.</p>
         <p>Proof Lab separates notation, calculation, proof checking, and graphing. Ghost steps can reconstruct skipped moves, but they stay visibly distinct from the work you submitted.</p>
@@ -80,7 +82,7 @@
   <section class="section">
     <div class="wrap col">
       <p class="kicker">Our approach</p>
-      <h2 class="block-title heading-display">How we build it</h2>
+      <h2 class="block-title heading-display">How it works</h2>
       <div class="prose" style="margin-top:1rem">
         <p>Our math engine works through supported algebra and geometry families and checks results against its own rules and certificates. It can distinguish exact verification from numerical exploration or an unsupported request. We publish coverage inside the tool so that a gap is visible.</p>
         <p>Proof Lab runs locally in your browser and is free to use. No account or paid tier is needed.</p>
@@ -91,7 +93,7 @@
   <section class="section band">
     <div class="wrap col">
       <p class="kicker">Who it's for</p>
-      <h2 class="block-title heading-display">Who it is for</h2>
+      <h2 class="block-title heading-display">Who it helps</h2>
       <div class="prose" style="margin-top:1rem">
         <p>Students and educators who want to inspect algebra or geometry reasoning, not just copy a final answer. This is an evolving tool with bounded coverage. If a supported problem behaves incorrectly, or a rule you need is missing, tell us through the <a class="textlink" href="/contact">contact page</a>.</p>
       </div>
@@ -101,21 +103,21 @@
   <section class="section">
     <div class="wrap col">
       <p class="kicker">Team</p>
-      <h2 class="block-title heading-display">Meet the owners</h2>
-      <p class="lead" style="margin-top:0.8rem">We are three student founders from O'Fallon, Missouri, building the math tool we wanted to use ourselves.</p>
+      <h2 class="block-title heading-display">Founding team</h2>
+      <p class="lead" style="margin-top:0.8rem">Three students from O'Fallon, Missouri, building the math tool we wanted to use.</p><div class="founder-note">Three students. One question: what if you could see exactly where the math changed?</div>
     </div>
     <div class="wrap founder-grid">
       <article class="founder-card">
         <img src="images/awasthi.jpeg" alt="Rahul Awasthi" />
-        <div><h3>Rahul Awasthi</h3><p>Co-founder and owner</p></div>
+        <div class="founder-slip"><h3>Rahul Awasthi</h3><p>CEO &amp; Co-founder</p><details><summary aria-label="Read about Rahul Awasthi">+</summary><p>Rahul works on the product, design, and the experience of showing each step clearly.</p></details></div>
       </article>
       <article class="founder-card">
         <img src="images/avuthu.jpeg" alt="Pritam Avuthu" />
-        <div><h3>Pritam Avuthu</h3><p>Co-founder and owner</p></div>
+        <div class="founder-slip"><h3>Pritam Avuthu</h3><p>COO &amp; Co-founder</p><details><summary aria-label="Read about Pritam Avuthu">+</summary><p>Pritam helps build the tools students and teachers use to work through math together.</p></details></div>
       </article>
       <article class="founder-card">
         <img src="images/sanikommu.jpeg" alt="Akshaj Sanikommu" />
-        <div><h3>Akshaj Sanikommu</h3><p>Co-founder and owner</p></div>
+        <div class="founder-slip"><h3>Akshaj Sanikommu</h3><p>CDO (Chief Diversity Officer) &amp;&nbsp;Co-founder</p><details><summary aria-label="Read about Akshaj Sanikommu">+</summary><p>Akshaj helps shape the product and the systems behind its classroom tools.</p></details></div>
       </article>
     </div>
   </section>
@@ -129,11 +131,11 @@
           <img class="bg" src="images/footer.svg" alt="" />
           <div class="shade"></div>
           <div class="content">
-            <h2 class="heading-display">Bring the math. Show the proof.</h2>
+            <h2 class="heading-display">Bring your math to Proof Lab</h2>
             <p>Solve a problem, check your own steps, or generate a new one. Proof Lab is free and runs in your browser.</p>
             <div class="actions">
               <a class="btn btn-accent" href="/proof-lab">Start math</a>
-              <a class="btn btn-light" href="/features">See the features</a>
+              <a class="btn btn-light" href="/features">Explore features</a>
             </div>
           </div>
         </div>
@@ -143,10 +145,9 @@
               <img class="mark" src="images/logo.svg" alt="" style="width:32px;height:32px" />
               <span class="word" style="color:#f1ece4">atom<b>EDU</b></span>
             </div>
-            <p class="about">A free math proof tool for working through problems, checking reasoning, and seeing where a step goes wrong.</p>
+            <p class="about">Free math tools for solving, checking, and teaching.</p>
           </div>
           <div>
-            <h4>Product</h4>
             <ul>
               <li><a href="/proof-lab">Proof Lab</a></li>
               <li><a href="/features">Features</a></li>
@@ -154,14 +155,12 @@
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
             <ul>
               <li><a href="/about">About</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div>
-            <h4>Legal</h4>
             <ul>
               <li><a href="/legal#privacy">Privacy</a></li>
               <li><a href="/legal#terms">Terms</a></li>

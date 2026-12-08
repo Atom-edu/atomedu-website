@@ -11,12 +11,12 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Join atomEDU's Annual Art Competition live on Friday, December 4, 2026, from 4:30 to 7:00 PM CST. Create graph art in Proof Lab as we judge the work live." />
-  <title>Daily Art Contest | atomEDU</title>
+  <meta name="description" content="Join atomEDU's annual art competition prize giving ceremony. The time is TBD. Create graph art in Proof Lab." />
+  <title>Art Competitions | atomEDU</title>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://atom-edu.org/art-contest" />
-  <meta property="og:type" content="website" /><meta property="og:site_name" content="atomEDU" /><meta property="og:title" content="Annual Art Competition | atomEDU" /><meta property="og:description" content="Friday, December 4, 2026, 4:30–7:00 PM CST. Create graph art live in Proof Lab and watch the judging as it happens." /><meta property="og:url" content="https://atom-edu.org/art-contest" /><meta property="og:image" content="https://atom-edu.org/images/annual-art-competition.png" /><meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","@id":"https://atom-edu.org/art-contest#annual-2026","name":"atomEDU Annual Art Competition","description":"Artists create graph art in atomEDU Proof Lab during a live stream while atomEDU judges the work as it is made.","startDate":"2026-12-04T16:30:00-06:00","endDate":"2026-12-04T19:00:00-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://atom-edu.org/live"},"organizer":{"@type":"Organization","name":"atomEDU","url":"https://atom-edu.org"}}</script>
+  <meta property="og:type" content="website" /><meta property="og:site_name" content="atomEDU" /><meta property="og:title" content="Annual Art Competition | atomEDU" /><meta property="og:description" content="The prize giving ceremony time is TBD. Create graph art in Proof Lab." /><meta property="og:url" content="https://atom-edu.org/art-contest" /><meta property="og:image" content="https://atom-edu.org/images/annual-art-competition.png" /><meta name="twitter:card" content="summary_large_image" />
+
   <link rel="icon" href="images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +27,10 @@
   <script src="art-contest.js?v=annual-art-2026" defer></script>
   <script src="site.js" defer></script>
   <script src="site-i18n.js?v=annual-winners-2026" defer></script>
+  <link rel="stylesheet" href="paper-site.css?v=1" />
+  <link rel="stylesheet" href="/paper-finish.css?v=2" />
 </head>
-<body class="contest-page">
+<body class="contest-page page-art">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/"><img class="mark" src="images/logo.svg" alt="" /><span class="word">atom<b>EDU</b></span></a>
@@ -41,17 +43,17 @@
   </header>
 
   <main>
-    <h1 class="visually-hidden">atomEDU daily graph art contest</h1>
+    <h1 class="visually-hidden">atomEDU art competitions</h1>
     <section class="annual-announcement contest-shell" aria-labelledby="annual-title">
-      <div class="annual-topline"><span>LIVE EVENT / 2026</span><span>FRIDAY, DECEMBER 4</span></div>
+
       <div class="annual-layout">
         <div>
           <h2 class="heading-display" id="annual-title">ANNUAL ART COMPETITION</h2>
-          <p class="annual-time"><time datetime="2026-12-04">Friday, December 4, 2026</time><span>4:30–7:00 PM CST</span></p>
+          <p class="annual-time">Prize giving ceremony. Time TBD.</p>
         </div>
         <div class="annual-details">
-          <p>A live canvas. Real-time judging. Create graph art in Proof Lab during the stream, and watch each piece come to life.</p>
-          <div class="annual-actions"><a class="btn btn-accent" href="/live">Watch the live stream</a><a class="annual-link" href="/proof-lab">Open Proof Lab <span aria-hidden="true">↗</span></a></div>
+          <p>Create graph art in Proof Lab. We will share the winning work at the prize giving ceremony.</p>
+          <div class="annual-actions"><a class="btn btn-accent" href="/live">Explore live</a><a class="annual-link" href="/proof-lab">Open Proof Lab <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </section>
@@ -101,7 +103,7 @@
             </form>
             <div class="review-panel" id="review-panel" hidden><p class="review-eyebrow">ONE LAST LOOK</p><h3 class="heading-display">Ready to share?</h3><div class="review-art"><div class="review-images" id="review-images"></div><div><strong id="review-name">Entry numbers assigned on submission</strong><span id="review-filename"></span></div></div><p>Your entries are only sent when you choose <strong>Confirm and submit</strong>. Each image becomes its own numbered entry. Only original art made in atomEDU’s graph is eligible. An image and its entry number may be published if selected as winner or runner-up.</p><div class="review-actions"><button class="btn btn-accent" id="confirm-submit" type="button">Confirm and submit</button><button class="btn btn-ghost" id="edit-entry" type="button">Edit entry</button></div><p class="form-message" id="review-message" role="alert" aria-live="polite" hidden></p></div>
           </div>
-          <aside class="entry-aside"><p class="section-index">MAKE IT IN PROOF LAB</p><h3 class="heading-display">Graph it. Save it. Upload it.</h3><p>Only artwork created in atomEDU’s Graph view is eligible. A Desmos graph or image made in another app will be disqualified.</p><div class="proof-flow" role="img" aria-label="Illustration of the Proof Lab Graph view: click its PNG save control, then upload that saved image here"><div class="proof-mini"><div class="proof-mini-top"><span>Proof Lab / Graph</span><span class="proof-mini-dots">•••</span></div><div class="proof-mini-grid"><svg viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 Q24 72 42 55 T85 63 T130 35 T180 20" fill="none" stroke="#bf5a2e" stroke-width="4" stroke-linecap="round"/></svg></div><div class="proof-mini-toolbar"><span>Graph view</span><span class="proof-png-control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg> PNG</span></div></div><div class="proof-flow-arrow"><span>Save PNG</span><b aria-hidden="true">→</b></div><div class="proof-upload"><span aria-hidden="true">↑</span><strong>Upload</strong></div></div><div class="aside-facts"><div><span>01</span><p><a href="/proof-lab">Open Proof Lab</a> and choose Graph.</p></div><div><span>02</span><p>Create your graph art, then use the PNG save control.</p></div><div><span>03</span><p>Upload that saved file here and confirm your entry.</p></div></div></aside>
+          <aside class="entry-aside"><p class="section-index">MAKE IT IN PROOF LAB</p><h3 class="heading-display">From graph to entry</h3><p>Only artwork created in atomEDU’s Graph view is eligible. A Desmos graph or image made in another app will be disqualified.</p><div class="proof-flow" role="img" aria-label="Illustration of the Proof Lab Graph view: click its PNG save control, then upload that saved image here"><div class="proof-mini"><div class="proof-mini-top"><span>Proof Lab / Graph</span><span class="proof-mini-dots">•••</span></div><div class="proof-mini-grid"><svg viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 Q24 72 42 55 T85 63 T130 35 T180 20" fill="none" stroke="#bf5a2e" stroke-width="4" stroke-linecap="round"/></svg></div><div class="proof-mini-toolbar"><span>Graph view</span><span class="proof-png-control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg> PNG</span></div></div><div class="proof-flow-arrow"><span>Save PNG</span><b aria-hidden="true">→</b></div><div class="proof-upload"><span aria-hidden="true">↑</span><strong>Upload</strong></div></div><div class="aside-facts"><div><span>01</span><p><a href="/proof-lab">Open Proof Lab</a> and choose Graph.</p></div><div><span>02</span><p>Create your graph art, then use the PNG save control.</p></div><div><span>03</span><p>Upload that saved file here and confirm your entry.</p></div></div></aside>
         </div>
       </section>
 
@@ -144,11 +146,11 @@
           <img class="bg" src="images/footer.svg" alt="" />
           <div class="shade"></div>
           <div class="content">
-            <h2 class="heading-display">Bring the math. Show the proof.</h2>
+            <h2 class="heading-display">Bring your math to Proof Lab</h2>
             <p>Solve a problem, check your own steps, or generate a new one. Proof Lab is free and runs in your browser.</p>
             <div class="actions">
               <a class="btn btn-accent" href="/proof-lab">Start math</a>
-              <a class="btn btn-light" href="/features">See the features</a>
+              <a class="btn btn-light" href="/features">Explore features</a>
             </div>
           </div>
         </div>
@@ -158,10 +160,9 @@
               <img class="mark" src="images/logo.svg" alt="" style="width:32px;height:32px" />
               <span class="word" style="color:#f1ece4">atom<b>EDU</b></span>
             </div>
-            <p class="about">A free math proof tool for working through problems, checking reasoning, and seeing where a step goes wrong.</p>
+            <p class="about">Free math tools for solving, checking, and teaching.</p>
           </div>
           <div>
-            <h4>Product</h4>
             <ul>
               <li><a href="/proof-lab">Proof Lab</a></li>
               <li><a href="/features">Features</a></li>
@@ -169,14 +170,12 @@
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
             <ul>
               <li><a href="/about">About</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div>
-            <h4>Legal</h4>
             <ul>
               <li><a href="/legal#privacy">Privacy</a></li>
               <li><a href="/legal#terms">Terms</a></li>

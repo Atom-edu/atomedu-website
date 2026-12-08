@@ -1,0 +1,45 @@
+@font-face{font-family:Eksell Display;src:url('/fonts/eksell-display-large.otf') format('opentype');font-display:swap;font-weight:400 900}
+@font-face{font-family:Goudy Old Style;src:url('/fonts/goudy-old-style.ttf') format('truetype');font-display:swap}
+:root{--ink:#192430;--ink-soft:#3e4142;--cream:#f2efe8;--paper:#fcfbf8;--surface:#f7f5f0;--line:#c9c5bd;--line-soft:#ded9d1;--clay:#b43841;--clay-deep:#8f2530;--blue:#3b88ad;--blue-deep:#246686;--blue-wash:#e5f0f4;--radius:0}
+body{background:#eeeae3 url('/images/paper-crumpled.jpg') center top/1450px auto repeat;color:var(--ink);font-family:'Goudy Old Style',Georgia,serif;font-size:18px;line-height:1.42}
+button,input,textarea,select,.field-label,.field label,.eyebrow,.card-link,.header-action,.teacher-back,.lab-back,.lab-topbar-button,.view-tab,.button,.lab-action-label{font-family:'Space Grotesk',system-ui,sans-serif}
+.teacher-header,.student-header,.lab-topbar{background:#192430 url('/images/paper-crumpled.jpg') center/900px auto;background-blend-mode:multiply;box-shadow:0 5px 13px #1c1a1726}
+.teacher-brand,.student-header>span,.lab-topbar-brand{font-family:'Eksell Display',Georgia,serif;font-size:24px;letter-spacing:-.04em}.teacher-brand .brand-context,.lab-topbar-brand em{font-family:'Goudy Old Style',serif;font-size:16px;letter-spacing:0;color:#e9a3a9}
+.teacher-back,.header-action,.lab-back,.lab-topbar-button{border-radius:0;background:transparent;border-color:#e8e3da63}.teacher-back:hover,.header-action:hover,.lab-back:hover,.lab-topbar-button:hover{background:#fff2;color:#fff}
+.teacher-landing{height:auto;overflow:visible;min-height:100vh}.teacher-landing .teacher-shell{height:auto;overflow:visible;padding-block:clamp(3rem,6vw,6rem)}
+.teacher-shell{width:min(1200px,calc(100% - 44px))}.teacher-shell.narrow{width:min(820px,calc(100% - 44px))}.teacher-title{font:500 clamp(4rem,8vw,8rem)/.88 'Eksell Display',Georgia,serif;letter-spacing:-.05em;max-width:11ch}.teacher-lead{font:clamp(1.3rem,1.8vw,1.75rem)/1.35 'Goudy Old Style',Georgia,serif;max-width:740px;margin-top:1.6rem}.teacher-shell>.eyebrow{display:none}
+.teacher-landing .teacher-shell{position:relative}.teacher-landing .teacher-shell::before{content:'';position:absolute;right:0;top:2rem;width:36%;height:340px;background:url('/images/compass-engraving.svg') center/contain no-repeat;opacity:.08;pointer-events:none}
+.teacher-landing .product-grid{border:0;gap:1.5rem;margin-top:3rem}.teacher-landing .product-card{position:relative;min-height:390px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:2.4rem!important;border:0;background:linear-gradient(#3d89acb9,#3d89acb9),url('/images/paper-crumpled.jpg') center/cover;color:#fff}.teacher-landing .product-card:nth-child(2){background-image:linear-gradient(#b94049bd,#b94049bd),url('/images/paper-crumpled.jpg')}.teacher-landing .product-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:42px;background:url('/images/paper-tear-light.svg') center/100% 100%;pointer-events:none}.teacher-landing .product-card:hover,.teacher-landing .product-card:focus-visible{filter:saturate(1.45)}.teacher-landing .product-card h2{font:500 clamp(2.6rem,4vw,4.7rem)/.9 'Eksell Display',Georgia,serif;color:#fff}.teacher-landing .product-card:hover h2{color:#fff}.teacher-landing .product-card p{font:1.33rem/1.32 'Goudy Old Style',Georgia,serif;color:#fff;max-width:470px}.teacher-landing .product-card .card-mark{color:#fff;width:60px;height:60px}.teacher-landing .product-card .card-mark svg{width:54px;height:54px}.teacher-landing .product-card .card-link{color:#fff;border-bottom:2px solid #fff;margin-bottom:1.5rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+.teacher-assignment-entry{position:relative;padding:2.7rem 3rem;margin-top:2rem;border:0;background:#faf8f3 url('/images/paper-cotton.jpg') center/cover}.teacher-assignment-entry::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:33px;background:url('/images/paper-tear-light.svg') center/100% 100%;pointer-events:none}.teacher-assignment-entry h2{font:500 clamp(2.2rem,4vw,4rem)/.96 'Eksell Display',Georgia,serif}.teacher-assignment-entry p:not(.eyebrow){font:1.3rem/1.4 'Goudy Old Style',Georgia,serif}.teacher-assignment-entry a{font-family:'Space Grotesk',sans-serif;color:var(--clay)}
+/* Tool and classroom workspaces stay fully sized and readable. */
+.lab-app{font-size:16px}.lab-app .app-main{background:transparent}.lab-app .input-column,.lab-app .result-panel,.lab-app .graph-workspace,.console-main,.student-main{background:#fcfbf8 url('/images/paper-cotton.jpg') center/1100px auto}.lab-app .input-column,.lab-app .result-panel{border-color:#c9c5bd}.lab-app .result-panel,.lab-app .input-panel,.lab-app .view-tabs,.lab-app .view-tab,.lab-app .button,.lab-app input,.lab-app textarea,.lab-app select{border-radius:0}.lab-app .workspace-heading h1,.lab-app .panel-heading h2,.lab-app .result-title h2{font-family:'Eksell Display',Georgia,serif;font-weight:500}.lab-app .workspace-heading h1{font-size:clamp(2.7rem,4.5vw,4.5rem)}.lab-app .panel-heading h2{font-size:1.6rem}.lab-app .view-tabs{background:#e8e2d8}.lab-app .view-tab[aria-selected=true]{background:#fffaf1;box-shadow:inset 0 -3px #b43841}.lab-app .button-primary,.lab-app .button-clay{background:#b43841;color:#fff}.lab-app .button-primary:hover,.lab-app .button-clay:hover{background:#8f2530}.lab-app .rail-toolbar,.lab-app .result-toolbar{background:#f9f7f1 url('/images/paper-cotton.jpg') center/800px auto}
+.question-card,.student-card,.join-card,.report-panel,.console-rail,.question-stage,.choice-editor{background:#fcfbf8 url('/images/paper-cotton.jpg') center/900px auto}.student-card,.join-card{border-radius:0;box-shadow:0 6px 17px #1c1a1712}.join-card h1,.student-card h1,.console-top h1,.orbit-lobby-heading h1,.question-stage h2{font-family:'Eksell Display',Georgia,serif;font-weight:500;letter-spacing:-.035em}.join-card h1{font-size:clamp(3.5rem,7vw,6rem);line-height:.88}.field input,.field textarea,.field select,.join-card input,.button,.answer-choice,.mode-tabs,.mode-tabs a,.console-tab,.status-pill,.question-number{border-radius:0}.button-primary{background:#b43841}.button-primary:hover{background:#8f2530}.button-secondary{background:#fffaf2}.field label,.field-label{color:#3f4245}.teacher-shell>.eyebrow,.student-card>.eyebrow{display:none}.console-rail{background:#f4f1e9}.console-tab.active{box-shadow:inset 3px 0 #b43841;color:#8f2530}.console-tab:hover{color:#8f2530;background:#f2e8e4}.question-stage{background:#fbfaf6 url('/images/paper-cotton.jpg') center/900px auto}
+@media(max-width:700px){.teacher-title{font-size:clamp(3.7rem,15vw,6rem)}.teacher-landing .product-grid{grid-template-columns:1fr}.teacher-landing .product-card{min-height:320px}.teacher-assignment-entry{padding:2rem}.teacher-brand,.lab-topbar-brand{font-size:20px}.teacher-brand .brand-context,.lab-topbar-brand em{font-size:13px}}
+.lab-app .eyebrow,.lab-app .section-number,.teacher-assignment-entry .eyebrow{display:none}.lab-app .workspace-heading h1{font-size:clamp(2.2rem,2.8vw,3rem);line-height:.98}.lab-app .result-panel{background-color:#fffefa;background-image:none}.lab-app .input-column{background-color:#fcfbf8}.lab-app .result-toolbar{background-color:#fcfbf8}
+
+/* Classroom workspaces use calm, flat surfaces so the fields are easy to scan. */
+.question-card{background:transparent;border-bottom:1px solid #c9c5bd}
+.choice-editor{background:#f8f5ee;border-color:#d5cec2}
+.student-card,.join-card,.report-panel,.question-stage{background:#fffdf8;border-color:#d9d2c8}
+.console-rail{background:#f3f0e9}
+.field input,.field textarea,.field select,.join-card input,.choice-row input[type="text"]{background:#fff;border-color:#c5ced4}
+.question-head{background:transparent}
+.question-number{background:#f8f5ee}
+.lab-app .lab-art-link{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:650;letter-spacing:0}
+
+/* The illustrated landing sheets are cut from their own colored texture. */
+.teacher-landing .product-card{background:#317fa4 url('/images/paper-blue.jpg') center/cover;overflow:visible}
+.teacher-landing .product-card:nth-child(2){background:#aa3b47 url('/images/paper-red.jpg') center/cover}
+.teacher-landing .product-card,.teacher-assignment-entry{
+  -webkit-mask-image:linear-gradient(#000 0 0),url('/images/edge-mask-bottom.png');
+  mask-image:linear-gradient(#000 0 0),url('/images/edge-mask-bottom.png');
+  -webkit-mask-size:100% calc(100% - 36px),100% 54px;
+  mask-size:100% calc(100% - 36px),100% 54px;
+  -webkit-mask-position:top,bottom;
+  mask-position:top,bottom;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.teacher-landing .product-card::after,.teacher-assignment-entry::after{display:none}
+.teacher-assignment-entry{padding-bottom:3.2rem}
+body:not(.lab-app){background:linear-gradient(#f8f6f2d9,#f8f6f2d9),url('/images/paper-crumpled.jpg') center top/1450px auto repeat}

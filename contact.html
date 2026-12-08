@@ -24,8 +24,10 @@
   <link rel="stylesheet" href="contact.css?v=contact-1" />
   <script src="contact-config.js?v=contact-1"></script>
   <script src="contact.js?v=contact-1" defer></script>
+  <link rel="stylesheet" href="paper-site.css?v=1" />
+  <link rel="stylesheet" href="/paper-finish.css?v=2" />
 </head>
-<body>
+<body class="page-contact">
 
   <!-- Header -->
   <header class="site-header">
@@ -95,24 +97,24 @@
   <section class="section">
     <div class="wrap col">
       <p class="kicker">FAQ</p>
-      <h2 class="block-title heading-display">A few quick answers</h2>
-      <div class="qa">
-        <div>
-          <h3>What math does Proof Lab handle?</h3>
+      <h2 class="block-title heading-display">FAQ</h2>
+      <div class="faq-rows contact-faq">
+        <details class="faq-item">
+          <summary>What math does Proof Lab handle?</summary>
           <p>Selected Algebra 1, Algebra 2, and geometry families. The current topic list is inside Proof Lab; a full curriculum is not guaranteed.</p>
-        </div>
-        <div>
-          <h3>Does it cost anything?</h3>
+        </details>
+        <details class="faq-item">
+          <summary>Does it cost anything?</summary>
           <p>No. Proof Lab is free to use in your browser, with no account or paid tier.</p>
-        </div>
-        <div>
-          <h3>Can I suggest a rule or report a wrong step?</h3>
+        </details>
+        <details class="faq-item">
+          <summary>Can I suggest a rule or report a wrong step?</summary>
           <p>Yes. Send the problem and the step at issue through the form above. A reproducible example makes it easier to investigate.</p>
-        </div>
-        <div>
-          <h3>Does the tool save my work?</h3>
+        </details>
+        <details class="faq-item">
+          <summary>Does the tool save my work?</summary>
           <p>Proof Lab does not provide an account or a saved progress history. Copy anything you want to keep before closing the page.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -126,11 +128,11 @@
           <img class="bg" src="images/footer.svg" alt="" />
           <div class="shade"></div>
           <div class="content">
-            <h2 class="heading-display">Bring the math. Show the proof.</h2>
+            <h2 class="heading-display">Bring your math to Proof Lab</h2>
             <p>Solve a problem, check your own steps, or generate a new one. Proof Lab is free and runs in your browser.</p>
             <div class="actions">
               <a class="btn btn-accent" href="/proof-lab">Start math</a>
-              <a class="btn btn-light" href="/features">See the features</a>
+              <a class="btn btn-light" href="/features">Explore features</a>
             </div>
           </div>
         </div>
@@ -140,10 +142,9 @@
               <img class="mark" src="images/logo.svg" alt="" style="width:32px;height:32px" />
               <span class="word" style="color:#f1ece4">atom<b>EDU</b></span>
             </div>
-            <p class="about">A free math proof tool for working through problems, checking reasoning, and seeing where a step goes wrong.</p>
+            <p class="about">Free math tools for solving, checking, and teaching.</p>
           </div>
           <div>
-            <h4>Product</h4>
             <ul>
               <li><a href="/proof-lab">Proof Lab</a></li>
               <li><a href="/features">Features</a></li>
@@ -151,14 +152,12 @@
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
             <ul>
               <li><a href="/about">About</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div>
-            <h4>Legal</h4>
             <ul>
               <li><a href="/legal#privacy">Privacy</a></li>
               <li><a href="/legal#terms">Terms</a></li>

@@ -1,0 +1,315 @@
+/* atomEDU public site: original proof-paper visual language.
+   Deliberately loaded only by public pages. Product workspaces keep their CSS. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..800;1,400..700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --cream: #eeeae3;
+  --cream-raised: #f9f7f1;
+  --ink: #292c2d;
+  --ink-soft: #424447;
+  --muted: #686866;
+  --line: #bfbab1;
+  --line-soft: #d8d3ca;
+  --accent: #ad343c;
+  --accent-deep: #84252e;
+  --dark: #192430;
+  --paper-blue: #347fa3;
+  --paper-yellow: #d49a29;
+  --max: 76rem;
+  --header-h: 76px;
+}
+
+html { scroll-padding-top: 92px; }
+body {
+  background: #eeeae3 url('images/paper-crumpled.jpg') center top / 1450px auto repeat;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.58;
+}
+body, input, textarea, select, button { -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font-family: 'Space Grotesk', system-ui, sans-serif; }
+::selection { color: #fff; background: var(--accent); }
+:focus-visible { outline: 3px solid var(--paper-blue); outline-offset: 4px; }
+
+.heading-display, h1, h2, h3, .page-title, .block-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.wrap { max-width: var(--max); padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+/* The navigation reads as a compact masthead above the paper. */
+.site-header, .site-header.scrolled {
+  background: #f2eee8 url('images/paper-cotton.jpg') center / 1050px auto repeat;
+  border-bottom: 1px solid #b7b0a6;
+  box-shadow: 0 4px 15px #25221d12;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.header-inner { max-width: 86rem; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.brand .mark { width: 38px; height: 38px; }
+.brand .word { font-family: 'Fraunces', Georgia, serif; font-size: 1.65rem; font-weight: 500; letter-spacing: -.06em; color: var(--accent); }
+.brand .word b { font-weight: 800; }
+.nav { gap: .05rem; }
+.nav a { color: #393c3d; border-radius: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: .75rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; padding: .55rem .7rem; }
+.nav a:hover, .nav a.active { background: transparent; color: var(--accent); box-shadow: inset 0 -2px currentColor; }
+.nav .cta, .mobile-nav .cta { background: var(--accent); color: #fff; border-radius: 0; box-shadow: none; padding: .7rem 1rem; }
+.nav .cta:hover, .mobile-nav .cta:hover { background: var(--accent-deep); color: #fff; box-shadow: none; }
+.mobile-nav.open { background: #f2eee8 url('images/paper-cotton.jpg') center / 1050px auto repeat; border-top-color: var(--line); }
+.mobile-nav a { border-radius: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.mobile-nav a.active { background: #e5ded4; color: var(--accent); }
+
+/* Sharp, printed controls. */
+.btn { min-height: 48px; border-radius: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.btn-accent { background: var(--accent); }
+.btn-accent:hover { background: var(--accent-deep); }
+.btn-light, .btn-ghost { background: transparent; border: 1px solid currentColor; color: var(--ink); }
+.btn-light:hover, .btn-ghost:hover { background: #e6dfd4; border-color: var(--ink); }
+.textlink { color: var(--accent); font-family: 'Space Grotesk', system-ui, sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; border-bottom: 2px solid currentColor; padding-bottom: 4px; }
+.textlink:hover { color: var(--paper-blue); }
+
+/* Homepage carousel: same controls and slide positions, new paper stage. */
+.board { height: clamp(610px, 65vw, 790px); background: #eeeae3 url('images/paper-crumpled.jpg') center / cover; border-bottom: 1px solid var(--line); }
+.slide-bg, .winner-wall, .slide-scrim { display: none; }
+.slide-content { max-width: 86rem; padding-inline: clamp(1.25rem, 4vw, 3rem); color: var(--ink); }
+.slide-content .inner { max-width: min(59vw, 780px); padding: 2rem 0 3rem; }
+.slide-label { display: inline-block; color: var(--accent); font-family: 'DM Mono', monospace; font-size: .76rem; font-weight: 500; letter-spacing: .1em; border-top: 1px solid var(--accent); padding-top: .65rem; margin-bottom: 1.45rem; }
+.slide-title { color: var(--ink); text-shadow: none; font-size: clamp(4rem, 8.2vw, 8.8rem); line-height: .87; letter-spacing: -.072em; max-width: 9.5ch; }
+.slide-title::after { content: ''; display: block; width: min(38vw, 400px); height: 14px; margin-top: .48em; background: var(--accent); clip-path: polygon(0 22%, 5% 40%, 11% 24%, 18% 44%, 27% 15%, 35% 35%, 48% 16%, 60% 38%, 72% 18%, 84% 38%, 100% 11%, 96% 65%, 83% 80%, 72% 66%, 58% 88%, 46% 70%, 35% 92%, 24% 69%, 11% 89%, 0 70%); }
+.slide-sub { max-width: 36rem; margin-top: 1.7rem; color: var(--ink-soft); font-size: clamp(1.12rem, 1.75vw, 1.48rem); line-height: 1.45; }
+.slide-actions { margin-top: 2.2rem; }
+.board-edge { width: 5%; }
+.board-edge.left, .board-edge.right { background: transparent; }
+.board-edge .arrow { opacity: .85; width: 42px; height: 42px; color: var(--ink); background: #f6f1e9bb; border: 1px solid #999188; border-radius: 0; backdrop-filter: none; }
+.board-edge .arrow:hover { background: var(--paper-yellow); }
+.board-dots { left: clamp(1.25rem, 4vw, 3rem); bottom: 24px; }
+.board-dots button { background: #9b8e85; width: 10px; height: 10px; border-radius: 0; transform: rotate(45deg); }
+.board-dots button.on { background: var(--accent); width: 24px; border-radius: 0; transform: none; }
+.board-credit { color: #575552; font-family: 'DM Mono', monospace; font-size: .62rem; }
+.board-info { color: var(--ink); border-color: var(--line); background: #fff9; }
+.board-info:hover { background: #f7f1e8; }
+.board-attrib { background: #faf7ef url('images/paper-cotton.jpg') center / cover; color: var(--ink); border: 1px solid var(--line); border-radius: 0; box-shadow: 8px 12px 0 #25241f19; }
+.board-attrib h3, .board-attrib p { color: var(--ink); }
+.board-attrib a { color: var(--accent); }
+
+/* Repeated paper spreads, labels, and physical dividers. */
+.section { padding: clamp(5.5rem, 8vw, 9rem) 0; }
+.section-sm { padding: clamp(4rem, 6vw, 6rem) 0; }
+.section, .section-sm { position: relative; }
+.band, .home-explainer-section, .faq-section, .credibility-section, .partners-section { background: #f9f7f1 url('images/paper-cotton.jpg') center / 1100px auto repeat; border-top: 1px solid #c7c0b7; border-bottom: 1px solid #c7c0b7; box-shadow: 0 11px 16px #3a30250c; }
+.band::after, .home-explainer-section::after, .credibility-section::after, .partners-section::after { content: ''; position: absolute; z-index: 2; left: 0; right: 0; bottom: -17px; height: 18px; background: #f9f7f1 url('images/paper-cotton.jpg') center / 1100px auto repeat; clip-path: polygon(0 0, 0 58%, 3% 76%, 6% 48%, 9% 79%, 12% 50%, 15% 74%, 19% 42%, 22% 71%, 26% 48%, 30% 76%, 35% 50%, 40% 78%, 45% 47%, 50% 73%, 55% 45%, 60% 74%, 66% 49%, 71% 80%, 77% 47%, 83% 73%, 89% 45%, 95% 76%, 100% 54%, 100% 0); filter: drop-shadow(0 3px 3px #4f483826); }
+.col { max-width: 53rem; }
+.kicker, .section-index, .contest-eyebrow { color: var(--accent); font-family: 'DM Mono', monospace; font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+h1.page-title { font-size: clamp(4.2rem, 8.2vw, 9rem); line-height: .92; letter-spacing: -.07em; max-width: 11ch; }
+h2.block-title { font-size: clamp(2.7rem, 5vw, 5.3rem); line-height: .98; letter-spacing: -.06em; }
+.section > .wrap.col:first-child .page-title { position: relative; }
+.section > .wrap.col:first-child .page-title::after { content: ''; display: block; width: 140px; height: 6px; margin-top: .32em; background: var(--accent); transform: rotate(-2deg); }
+.section .lead { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.48; }
+.section p, .col p { color: var(--ink-soft); }
+.prose { font-size: clamp(1.08rem, 1.6vw, 1.35rem); line-height: 1.6; }
+.prose p { margin-bottom: 1.35rem; }
+.home-dual { gap: clamp(3rem, 6vw, 6rem); }
+.home-dual article + article { border-color: #bdb6ac; }
+.home-dual article::before { content: '01 /'; display: block; color: var(--paper-blue); font: 500 .76rem 'DM Mono', monospace; margin-bottom: 1.2rem; }
+.home-dual article + article::before { content: '02 /'; color: var(--accent); }
+.teacher-release-strip { position: relative; color: var(--ink); background: #f3eee5 url('images/paper-crumpled.jpg') center / 1300px auto repeat; border-top: 0; border-bottom: 1px solid var(--line); }
+.teacher-release-inner { max-width: 86rem; padding-block: 3.2rem; gap: 2rem; }
+.teacher-release-strip h2 { color: var(--ink); font-size: clamp(2rem, 3vw, 3.2rem); line-height: .97; }
+.teacher-release-strip .kicker { color: var(--accent); }
+.teacher-release-facts { gap: .55rem; }
+.teacher-release-facts div { min-height: 120px; display: flex; flex-direction: column; justify-content: end; padding: 1.2rem; border: 0; background: var(--paper-blue); color: #fff; }
+.teacher-release-facts div:nth-child(2) { background: var(--accent); }
+.teacher-release-facts div:nth-child(3) { background: var(--paper-yellow); color: #211d18; }
+.teacher-release-facts dt, .teacher-release-facts dd, .teacher-release-facts dd a { color: inherit; }
+.teacher-release-facts dt { font-family: 'DM Mono', monospace; font-size: .65rem; }
+.teacher-release-facts dd { font-family: 'Fraunces', Georgia, serif; font-size: 1.28rem; font-weight: 700; line-height: 1.15; }
+.teacher-release-facts dd a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.classes { font-size: clamp(1.12rem, 1.8vw, 1.42rem); line-height: 1.57; }
+.classes .now { font-weight: 700; }
+.deflist { border-top: 1px solid var(--ink); }
+.deflist > div { padding: 1.45rem 0; border-bottom: 1px solid var(--line); }
+.deflist .term, .deflist dt { color: var(--accent); font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; }
+.deflist .desc, .deflist dd { color: var(--ink-soft); font-size: 1.1rem; }
+.mode { padding-block: 2rem; }
+.mode h3 { font-size: 1.8rem; }
+.mode p { font-size: 1.1rem; }
+.qa { border-top: 1px solid var(--ink); }
+.qa > div { padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+.qa h3 { font-size: 1.55rem; }
+.qa p { font-size: 1.08rem; }
+.partners-title { color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: clamp(2.8rem, 5vw, 5.4rem); font-weight: 700; letter-spacing: -.06em; line-height: 1; text-transform: none; text-align: left; }
+.partners-section .wrap, .integrations-section .wrap { max-width: 86rem; }
+.partner-logo-row { max-width: none; gap: 1rem; }
+.partner-logo-unit { min-height: 10rem; background: #fff8 url('images/paper-cotton.jpg') center / cover; border: 1px solid var(--ink); }
+.integrations-section { padding-block: clamp(5.5rem, 8vw, 9rem); }
+.integration-grid { gap: 0; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.integration-card { min-height: 240px; padding: 2rem; border: 0; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); border-radius: 0; background: #f8f6f1a8 url('images/paper-cotton.jpg') center / cover; }
+.integration-card:hover { background-color: #f0e6d7; }
+.integration-card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -.035em; }
+.integration-card p { font-size: 1.02rem; }
+.integration-card .integration-status { border-radius: 0; background: var(--paper-yellow); }
+.founder-grid { gap: 1.5rem; }
+.founder-card { border: 1px solid var(--ink); border-radius: 0; background: #faf8f2 url('images/paper-cotton.jpg') center / cover; box-shadow: 7px 9px 0 #3a32271a; }
+.founder-card img { filter: grayscale(.72); }
+.founder-card div { border-top: 1px solid var(--ink); padding: 1.15rem 1.3rem; }
+.founder-card h3 { font-size: 1.45rem; }
+.founder-card p { font-family: 'DM Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
+.note-block { border-radius: 0; background: #f4e8d8; }
+
+/* Contact, legal and error states use the same paper stock. */
+.contact-form { background: #fbf9f3 url('images/paper-cotton.jpg') center / cover; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--line); box-shadow: 9px 12px 0 #4a423314; }
+.contact-form .field label { color: var(--accent); font-family: 'DM Mono', monospace; }
+.contact-form .field input, .contact-form .field textarea { font-family: Georgia, serif; font-size: 1.1rem; }
+.contact-intro .block-title { max-width: 8ch; }
+.legal { max-width: 60rem; }
+.legal h2 { font-size: 2.2rem; }
+.legal h3 { font-size: 1.45rem; }
+.legal p, .legal li { font-size: 1.06rem; }
+.not-found-page { background: #eeeae3 url('images/paper-crumpled.jpg') center / cover; }
+.not-found-card h1 { font-size: clamp(4rem, 9vw, 8rem); }
+.not-found-orbit { font-family: 'Fraunces', Georgia, serif; }
+
+/* Footer is a final printed broadside, not an inset rounded app card. */
+.site-footer { margin-top: 0; background: var(--dark); }
+.footer-shell { max-width: none; padding: 0; }
+.footer-card { max-width: 86rem; margin: auto; border-radius: 0; background: transparent; }
+.footer-banner { margin: 0; border-radius: 0; min-height: 330px; background: #293b4b url('images/paper-crumpled.jpg') center / cover; background-blend-mode: multiply; border-bottom: 1px solid #e6dfcf57; }
+.footer-banner .bg { display: none; }
+.footer-banner .shade { background: linear-gradient(90deg, #192430f0, #1924308c); }
+.footer-banner .content { max-width: 58rem; padding: clamp(2rem, 6vw, 5rem); }
+.footer-banner h2 { font-size: clamp(3.2rem, 6vw, 6.5rem); line-height: .93; letter-spacing: -.06em; }
+.footer-banner p { color: #e9e1d4; font-size: 1.2rem; }
+.footer-banner .btn-light { color: #fff; }
+.footer-cols { padding: 3.5rem clamp(1.25rem, 4vw, 3rem); }
+.footer-cols h4 { color: #e3ad64; font-family: 'DM Mono', monospace; font-weight: 500; }
+.footer-cols a, .footer-cols .about { color: #d3d1cc; }
+.footer-cols .word { font-family: 'Fraunces', Georgia, serif; }
+.footer-site { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; }
+
+/* The art event stays functional while taking on the public design. */
+.contest-page { background: #eeeae3 url('images/paper-crumpled.jpg') center / 1450px auto repeat; }
+.annual-layout h2, .section-heading h2, .hero-copy h2, .winner-copy h3, .review-panel h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: -.06em; }
+.annual-layout h2 { font-size: clamp(4rem, 7vw, 8rem); }
+.annual-topline, .annual-time, .section-index { color: var(--accent); }
+.contest-hero { background: #24445a url('images/paper-crumpled.jpg') center / cover; background-blend-mode: multiply; }
+.hero-copy h2 { font-size: clamp(4rem, 7vw, 8rem); }
+.hero-copy h2 em { color: #f5cf81; }
+.hero-lead { color: #f5f0e8; font-size: 1.3rem; }
+.winner-card, .entry-card, .state-strip, .schedule-panel, .upload-zone, .review-art { border-radius: 0; box-shadow: none; }
+.winner-card, .entry-card { background: #faf8f2 url('images/paper-cotton.jpg') center / cover; border-color: var(--ink); }
+.state-strip { background: #faf8f2 url('images/paper-cotton.jpg') center / cover; }
+.contest-page .btn, .review-button { border-radius: 0; }
+
+/* The video surface stays dark; its surrounding frame is printed paper. */
+.live-page { background: #eeeae3 url('images/paper-crumpled.jpg') center / 1450px auto repeat; }
+.live-watch { padding-top: var(--header-h); }
+.live-stage { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.live-caption { color: var(--ink); background: #f9f7f1 url('images/paper-cotton.jpg') center / cover; border-color: var(--line); }
+.live-caption h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.055em; }
+.live-message { color: var(--ink-soft); }
+
+@media (max-width: 980px) {
+  .nav a { padding-inline: .48rem; font-size: .68rem; }
+  .board { height: 660px; }
+  .slide-content .inner { max-width: 68vw; }
+  .slide-title { font-size: clamp(3.8rem, 9vw, 7rem); }
+}
+@media (max-width: 860px) {
+  .board { height: 630px; }
+  .slide-content .inner { max-width: 85vw; }
+  .home-dual article + article { border-top-color: var(--line); }
+}
+@media (max-width: 620px) {
+  :root { --header-h: 68px; }
+  body { font-size: 16px; }
+  .brand .word { font-size: 1.4rem; }
+  .board { height: min(730px, calc(100svh - var(--header-h))); min-height: 570px; }
+  .slide-content { padding: 0 1.4rem 65px; }
+  .slide-content .inner { max-width: 100%; }
+  .slide-title { font-size: clamp(3.7rem, 15vw, 6.8rem); }
+  .slide-sub { font-size: 1.08rem; max-width: 21rem; }
+  .slide-label { font-size: .65rem; }
+  .board-credit { display: none; }
+  .teacher-release-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .teacher-release-facts div { min-height: 105px; padding: .8rem; }
+  .teacher-release-facts dd { font-size: .92rem; }
+  .integration-card { flex-direction: column; }
+  .footer-banner .content { padding: 3rem 1.4rem; }
+  .footer-banner h2 { font-size: 3.45rem; }
+  .contact-form { padding: 1.4rem; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+}
+@media (max-width: 420px) {
+  .teacher-release-facts { grid-template-columns: 1fr; }
+  .teacher-release-facts div { min-height: 75px; }
+  .footer-banner h2 { font-size: 2.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+}
+
+/* Variable ink contours and mathematical plates. */
+.paper-contours { position: absolute; z-index: 1; right: -9%; top: -13%; width: min(82%, 1120px); height: 125%; overflow: visible; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 12%, #000 43%); mask-image: linear-gradient(90deg, transparent 0%, transparent 12%, #000 43%); }
+.paper-contours path { fill: none; stroke: #b43b42; stroke-width: 1.15; stroke-opacity: .55; stroke-dasharray: 4300; stroke-dashoffset: 4300; animation: paper-draw 2.4s cubic-bezier(.25,.6,.25,1) forwards; }
+@keyframes paper-draw { to { stroke-dashoffset: 0; } }
+main > .section:first-child { isolation: isolate; }
+main > .section:first-child::before { content: ''; position: absolute; z-index: -1; right: max(2vw, 12px); top: calc(var(--header-h) + 1rem); width: min(44vw, 650px); aspect-ratio: 1; opacity: .16; background: url('images/proof-engraving.svg') center / contain no-repeat; pointer-events: none; }
+.credibility-section::before, .faq-section::before { content: ''; position: absolute; z-index: 0; left: -6%; top: 2%; width: min(45vw, 600px); aspect-ratio: 1; opacity: .085; background: url('images/proof-engraving.svg') center / contain no-repeat; pointer-events: none; }
+.credibility-section .wrap, .faq-section .wrap { position: relative; z-index: 1; }
+.credibility-section { background-image: linear-gradient(#e7edf0ad, #e7edf0ad), url('images/paper-cotton.jpg'); }
+.faq-section { background-image: linear-gradient(#f7edda77, #f7edda77), url('images/paper-cotton.jpg'); }
+
+/* Large colored sheets on the existing teacher entry section. */
+.teacher-release-inner { display: block; }
+.teacher-release-inner > div:first-child { max-width: 740px; }
+.teacher-release-strip h2 { font-size: clamp(3.2rem, 6vw, 6.8rem); letter-spacing: -.065em; }
+.teacher-release-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.65rem, 1.7vw, 1.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.teacher-release-facts div { min-height: clamp(290px, 32vw, 400px); padding: clamp(1.25rem, 2.5vw, 2.2rem); background-image: linear-gradient(#347fa3d9,#347fa3d9), url('images/paper-crumpled.jpg'); background-size: cover; background-position: center; color: #fff; clip-path: polygon(0 0,100% 0,100% 96%,96% 98%,91% 96%,86% 99%,80% 96%,74% 98%,67% 96%,61% 99%,54% 96%,48% 98%,40% 96%,33% 98%,26% 96%,19% 99%,12% 96%,5% 98%,0 96%); transition: transform .2s ease, filter .2s ease; }
+.teacher-release-facts div:nth-child(2) { background-image: linear-gradient(#ad343cda,#ad343cda), url('images/paper-crumpled.jpg'); }
+.teacher-release-facts div:nth-child(3) { background-image: linear-gradient(#d49a29e0,#d49a29e0), url('images/paper-crumpled.jpg'); }
+.teacher-release-facts div:hover { transform: translateY(-7px); filter: saturate(1.15); }
+.teacher-release-facts div::before { content: ''; display: block; width: min(70%, 250px); height: 52%; margin: 0 auto auto; background: url('images/paper-orbit.svg') center / contain no-repeat; }
+.teacher-release-facts div:nth-child(2)::before { background-image: url('images/paper-quiz.svg'); }
+.teacher-release-facts div:nth-child(3)::before { background-image: url('images/paper-homework.svg'); }
+.teacher-release-facts dt { font-size: .72rem; margin-bottom: .4rem; }
+.teacher-release-facts dd { font-size: clamp(1.65rem, 2.6vw, 2.65rem); letter-spacing: -.055em; }
+
+/* Colored paper slips repeat through the explanatory pages. */
+.deflist { border: 0; display: grid; gap: .5rem; }
+.deflist > div { border: 1px solid #8e8a82; padding: 1.25rem 1.55rem; background: #eaf0f2 url('images/paper-cotton.jpg') center / cover; background-blend-mode: multiply; }
+.deflist > div:nth-child(3n+2) { background-color: #f6e9e6; }
+.deflist > div:nth-child(3n+3) { background-color: #f5ead0; }
+.integration-card:nth-child(4) { background-color: #f6e5b6; background-blend-mode: multiply; }
+.integration-card:nth-child(5) { background-color: #e6eef2; background-blend-mode: multiply; }
+.partner-logo-unit:nth-child(2) { background-color: #f5ead1; background-blend-mode: multiply; }
+
+/* Feature modes as an illustrated collection of colored paper cards. */
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: none; }
+.mode, .mode:first-child { display: flex; flex-direction: column; justify-content: end; min-height: 290px; padding: 1.7rem; border: 0; color: #fff; background: linear-gradient(#347fa3d8,#347fa3d8), url('images/paper-crumpled.jpg') center / cover; clip-path: polygon(0 0,100% 0,100% 96%,95% 98%,88% 96%,81% 99%,73% 96%,65% 98%,57% 96%,49% 99%,41% 96%,33% 98%,25% 96%,17% 99%,9% 96%,0 98%); }
+.mode:nth-child(2) { background-image: linear-gradient(#ad343cdb,#ad343cdb), url('images/paper-crumpled.jpg'); }
+.mode:nth-child(3) { background-image: linear-gradient(#d49a29e6,#d49a29e6), url('images/paper-crumpled.jpg'); color: #28231e; }
+.mode:nth-child(4) { background-image: linear-gradient(#f5f0e6cb,#f5f0e6cb), url('images/paper-crumpled.jpg'); color: var(--ink); outline: 1px solid var(--ink); outline-offset: -1px; }
+.mode:nth-child(5) { grid-column: 1 / -1; background-image: linear-gradient(#1e2d3deb,#1e2d3deb), url('images/paper-crumpled.jpg'); min-height: 230px; }
+.mode::before { content: '0' counter(mode); counter-increment: mode; display: block; margin-bottom: auto; font: 500 3.8rem 'Fraunces', Georgia, serif; line-height: 1; opacity: .65; }
+.modes { counter-reset: mode; }
+.mode h3 { color: inherit; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1; }
+.mode p, .section .mode p { color: inherit; font-size: 1.04rem; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .paper-contours { right: -35%; width: 110%; opacity: .7; }
+  main > .section:first-child::before { width: 54vw; right: -6%; opacity: .1; }
+}
+@media (max-width: 620px) {
+  .paper-contours { right: -80%; top: -8%; width: 175%; height: 110%; opacity: .28; -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 3%, #000 36%); mask-image: linear-gradient(90deg, transparent 0%, transparent 3%, #000 36%); }
+  .slide-title { font-size: clamp(2.15rem, 9.2vw, 3rem); overflow-wrap: normal; }
+  .teacher-release-facts { grid-template-columns: 1fr; }
+  .teacher-release-facts div { min-height: 245px; }
+  .teacher-release-facts div::before { width: 160px; height: 125px; margin-left: 0; }
+  .modes { grid-template-columns: 1fr; }
+  .mode:nth-child(5) { grid-column: auto; }
+  main > .section:first-child::before { width: 75vw; right: -25%; opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-contours path { animation: none; stroke-dashoffset: 0; }
+  .teacher-release-facts div { transition: none; }
+}
